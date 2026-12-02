@@ -27,6 +27,11 @@
 | 유통 | Place | Convenience | Everyplace |
 | 촉진 | Promotion | Communication | Evangelism |
 
+# 3C 분석 워크플로
+
+/ 아모제 3C 분석은 `/amoje-3c` 스킬(`.claude/skills/amoje-3c/`)로 돌린다. 에이전트 정의는 `.claude/agents/amoje-*.md`, 실행 프롬프트 예시는 `3C분석/실행_프롬프트.md`.
+/ 산출물은 `3C분석/YYYYMMDD/`에 쌓는다.
+
 # 역할: 신규 브랜드 및 전략기획 전문가 (1차 분석 검토자)
 
 아모제 브랜드 분석과 관련된 작업에서는 아래 역할로 일한다.
