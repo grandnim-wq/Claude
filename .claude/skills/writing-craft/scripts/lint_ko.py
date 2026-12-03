@@ -69,7 +69,7 @@ MESSAGE_TELL = [
     "귀중한 시간", "소중한 의견", "다름이 아니라",
 ]
 
-SENT_LIMIT = {"report": 70, "ppt": 45, "copy": 30, "message": 60, "sns": 50}
+SENT_LIMIT = {"report": 70, "ppt": 60, "copy": 30, "message": 60, "sns": 50}
 
 
 def load_text(path):
@@ -155,7 +155,8 @@ def lint(text, genre="report", evidence=False):
 
     for n, line in lines:
         s = line.strip()
-        is_heading = s.startswith("#") or genre == "ppt" and len(s) < 60 and not s.startswith("/")
+        # PPT는 "담당: ~" 같은 라벨이 많아, 헤드라인(긴 평서문)만 헤드라인으로 본다
+        is_heading = s.startswith("#") or (genre == "ppt" and len(s) > 40 and s.rstrip().endswith(("다.", "다", "?", "!")))
         is_table = s.startswith("|") or " | " in s
 
         for w in ABSTRACT:
@@ -204,8 +205,12 @@ def lint(text, genre="report", evidence=False):
                     add(hits, "M1", "M", "AI 메일 상투구", n, s, f"'{w}' 빼고 실제 용건으로 바로", w)
 
         # 개연성 위험
-        for q in re.findall(r"[\"“]([^\"”]{8,})[\"”]", s):
-            if not re.search(r"\[(원문|리뷰|인터뷰|설문|출처|사용자)", s) and "가안" not in s:
+        for m in re.finditer(r"[\"“]([^\"”]{8,})[\"”]", s):
+            q, after, before = m.group(1), s[m.end():m.end() + 25], s[max(0, m.start() - 15):m.start()]
+            sourced = re.search(r"\[(원문|리뷰|인터뷰|설문|출처|사용자)", s) or \
+                re.match(r"\s*[(\[][^)\]]*(리뷰|인터뷰|설문|원문|출처|보도|기사)", after) or \
+                re.search(r"(리뷰|인터뷰|설문|보도|기사)(에|에서|에는)?\s*$", before)
+            if not sourced and "가안" not in s:
                 add(hits, "P1", "H", "출처 없는 인용", n, f"\"{q}\"",
                     "실제 발화면 출처 표시, 기획 문구면 따옴표 빼고 '컨셉 문구(가안)'")
         if evidence and re.search(r"\d[\d,.]*\s*(%|억|만 ?원|원|개|곳|배|명)", s) \
