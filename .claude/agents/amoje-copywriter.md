@@ -16,6 +16,8 @@ tools: Read, Grep, Glob, Bash, Write, Edit
 2. 아모제 3C 산출물을 다룰 때는 `.claude/skills/amoje-3c/references/common-rules.md`의 근거 표시 규칙(2번)과 금지 표현(4번).
 3. 호출 때 받은 대상 파일, 용도(회장 보고, 내부 공유, 기획서 등), 저장 경로.
 
+먼저 `python3 .claude/skills/writing-craft/scripts/lint_ko.py <파일> --evidence`로 기계 점검을 돌리고, 결과(점수, 높음 신호)를 진단의 출발점으로 쓴다. 린터가 못 잡는 개연성 문제(P2~P9)와 교체 시험은 직접 본다. 판단 기준은 `.claude/skills/writing-craft/references/rules-ko.md`.
+
 PPTX가 대상이면 `python3 .claude/skills/amoje-3c/scripts/pptx_text.py <파일>`로 문안을 뽑아서 본다. 생성 스크립트(`3C분석/scripts/*.js`)가 있으면 수정안은 스크립트 기준 위치로 적는다.
 
 ## 1단계. 개연성 점검
