@@ -15,6 +15,7 @@ argument-hint: "[대상 파일 또는 쓸 내용] [--genre report|ppt|copy|messa
 | --- | --- | --- | --- |
 | **report** | 보고서, 기획서, 분석 문서(.md, .docx) | `--genre report --evidence` | amoje-copywriter 개연성 진단 |
 | **ppt** | 슬라이드 문안(.pptx는 자동) | `--genre ppt --evidence` | amoje-copywriter 개연성 진단 |
+| **pitch** | 회장·임원 설득 보고 PPT (여러 조직이 동석) | `--genre ppt --evidence` | rules-ko.md 8장 체크리스트, 이해관계자 표, 승인 요청 장 |
 | **copy** | 슬로건, 컨셉 문구, 메뉴 설명 | `--genre copy` | 안 2~3개, 안마다 TPO 한 줄 |
 | **message** | 메일, 카톡, 문자 | `--genre message` | 사용자 말투로 |
 | **sns** | 인스타 캡션 | `--genre sns` | 디테일 하나, 해시태그는 끝에 |
