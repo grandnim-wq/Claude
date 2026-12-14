@@ -21,6 +21,7 @@ argument-hint: "<만들 덱 주제 또는 고칠 .pptx> [--avoid 단어]"
 | 쪽 번호 | 하단 가운데 |
 | 서체 | 맑은 고딕, 전부 굵게. 글머리는 "/" 대신 번호(1. 2. 3., 소제목 아래 1) 2) 3)), 생성 스크립트 runs()가 자동으로 붙임 (2026-12-08) |
 | 정렬 | 좌상단 인덱스와 헤드라인은 왼쪽, 나머지 본문은 가운데 (2026-12-08) |
+| 문체 | `.claude/skills/kim-copywriting/SKILL.md`를 따름. 빌드 뒤 `check_writing.py`로 금지 표현, 기호, 같은 동사 4회 이상 반복을 점검 (2026-12-14) |
 
 헬퍼(newSlide, headline, subhead, banner, textBox, headerBox, chevron, table, note)는 `3C분석/scripts/build_strategy_deck_v3.js` 앞부분에 있다. 새 덱은 이 파일을 복사해 장 블록만 바꾼다.
 
