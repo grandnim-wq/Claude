@@ -46,3 +46,26 @@
 | ref_karaage.jpg | 조이풀 시오 가라아게 정식, 접시 가득 가라아게 클로즈업. 공식 보도 이미지 | https://gourmet.watch.impress.co.jp/docs/news/2158123.html (グルメWatch, 조이풀 보도자료) | https://asset.watch.impress.co.jp/img/grw/docs/2158/123/03_o.jpg |
 | ref_detroit_store.jpg | 디트로이트 피자 전문점 Unc's Pizza(디트로이트) 실내 와이드 컷, 빨강·초록 레트로 톤, 사람 없음. 오픈 보도 사진 | https://whatnow.com/detroit/restaurants/a-new-detroit-style-pizzeria-from-the-dime-store-team-opens-in-capitol-park/ (What Now Detroit) | https://whatnow.com/wp-content/uploads/2026/08/Uncs-Pizza-2.jpg |
 | samsan_store.jpg | 삼산회관 천안신방점 실내 와이드 컷(블루 타일 바 테이블, 드럼 원형 테이블, 사람 없음). 매장 등록 사진 | https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%82%B0%ED%9A%8C%EA%B4%80-%EC%B2%9C%EC%95%88%EC%8B%A0%EB%B0%A9%EC%A0%90-ctyt2pdi5fwn/ (당근, 삼산회관 천안신방점) | https://img.kr.gcp-karroter.net/businessPlatform/bizPlatform/profile/center_biz_12805612/1734399640176/775be757c21b02332ddf6b17c722c9f1e4ee91497f9db093eca1b68a87f127aa.jpeg |
+
+## 우대갈비피자
+
+| 파일 | 내용 | 출처 페이지 | 이미지 URL |
+| --- | --- | --- | --- |
+| pizzaduck_udae.jpg | 1순위. 피자덕후 피자힙 우대갈비피자. 사각 디트로이트 팬 위에 수비드 우대갈비 슬라이스와 바비큐 소스 줄무늬, 측면 45도 컷. 원본 4032x3024(블로그 고객 사진), 왼쪽 옆 피자와 위쪽 일부를 잘라내고 1200px로 줄임 | https://blog.naver.com/kies84/222654170439 (네이버 블로그, 도산공원 맥주덕후피자덕후) | http://blogfiles.naver.net/MjAyMjAyMThfMTY5/MDAxNjQ1MTY1NTAxODE3.DqZqgBH1OgDIotVRQz99uDRnd9SylAaGzpN0mhR0Apcg.ijlqO1dUoxP8NDQImTlvvho7o0mKot4i0jc9qg8dv2Mg.JPEG.kies84/FullSizeRender.jpg |
+| pizzaduck_udae_2.jpg | 2순위. 스튜디오 연출 컷(어두운 배경, 뒤에 뼈 붙은 우대갈비 원물, 토마토, 맥주). 브랜드 홍보 사진으로 보이나 블로그의 화면 캡처본이라 900px. 위쪽 손을 잘라냄 | https://blog.naver.com/brjang71/223121651957 (네이버 블로그, KBS 생생정보 소개 글의 캡처) | http://blogfiles.naver.net/MjAyMzA2MDZfMjAz/MDAxNjg2MDM0OTQ1OTAx.SXvfq351mO_VA6IQTVByZJ9qsy2px-bP23hp645VFZ8g.ggnx6EZG3j3q2FZOML44VF1bn9NstQQwRBUfuMfk5vIg.JPEG.brjang71/Screenshot%A3%DF20230606%A3%DF155104%A3%DFNAVER.jpg |
+| pizzaduck_udae_3.jpg | 3순위. 위에서 내려다본 컷, 소스 뿌리기 전 우대갈비 슬라이스와 할라피뇨, 사각 크러스트가 보임. 900x898, 고객 사진 | https://blog.naver.com/healthnwealth/222775945200 (네이버 블로그, 압구정 맥주덕후피자덕후) | http://blogfiles.naver.net/MjAyMjA2MTJfMTgg/MDAxNjU1MDQxMzEyODIw.nHW453jD7KT5MrZEJEQ1U0_zDi4wBLLm4sm_-QZlcXwg.nVX3F4govUHwSxLVgPiA-mUnZiekOwKupKtEaBByI8sg.JPEG.healthnwealth/20220611%A3%DF124330.jpg |
+
+## WakuWaku, 門司港
+
+| 파일 | 내용 | 출처 페이지 | 이미지 URL |
+| --- | --- | --- | --- |
+| waku_soup_curry.jpg | 와쿠와쿠 해산물 수프카레(새우, 홍합, 오징어, 구운 채소), 무쇠 양수팬과 원목 트레이, 위에서 촬영. 공식 메뉴 사진 | https://www.wakuwaku.au/menu (Waku Waku 공식) | https://images.squarespace-cdn.com/content/v1/65d3eb46fe9b024b40baed2c/5ffdd7df-32e3-4885-8aea-468b7c08f417/WAKUWAKU-MENUE-AC-JPG-222.jpg |
+| waku_omurice.jpg | 와쿠와쿠 와규 오므라이스에 카레 소스를 붓는 세로 컷. 공식 메뉴 사진 | https://www.wakuwaku.au/menu (Waku Waku 공식) | https://images.squarespace-cdn.com/content/v1/65d3eb46fe9b024b40baed2c/5845115b-d3f2-4ad2-9692-efbde0c29c0a/WAKUWAKUPART2-JPG-222.jpg |
+| waku_store.jpg | 와쿠와쿠 멜버른 CBD점(346 Little Bourke St) 실내 와이드 컷, 트래버틴 카운터·한지 조명 천장, 사람 없음. 설계사 Biasol 준공 사진(촬영 Timothy Kaye) | https://www.indesignlive.com/projects/biasol-waku (Indesign Live) | https://cdn.indesignlive.com/wp-content/uploads/biasol-wakuwaku-01-timothykaye.jpg |
+| waku_menu_2.jpg | 와쿠와쿠 전체메뉴컷: 해산물 수프카레, 토마토·크림 수프카레, 숯불 닭다리, 우동, 데리야키 덮밥, 야키토리, 튀김, 감자튀김, 오므라이스(좌하단 일부). 공식 사이트 사진 | https://www.wakuwaku.au/ (Waku Waku 공식 홈) | https://images.squarespace-cdn.com/content/v1/65d3eb46fe9b024b40baed2c/1723198773884-NMU22AQBDSVZLOJ6TWG5/image-asset.jpeg |
+| mojiko_yakicurry.jpg | 伽哩本舗 門司港レトロ店 흑모와규 야키카레(반숙 계란, 큐브 치즈), 도기 그라탱 냄비 클로즈업 | https://www.gltjp.com/ja/directory/item/13264/ (Good Luck Trip, 伽哩本舗 門司港レトロ店) | https://static.gltjp.com/glt/data/directory/14000/13264/20250506_013458_d0269b50_w1920.webp |
+| mojiko_yakicurry_2.jpg | 伽哩本舗 門司港レトロ店 "九州産黒毛和牛の焼きカレー"(소고기 큐브, 그을린 치즈), 손잡이 도기 냄비, 뒤로 테이블 양념통 | https://hoshinoresorts.com/jp/guide/area/kyushu/fukuoka/mojiko/baked-curry/ (星野リゾート 旅のガイド) | https://hoshinoresorts.com/jp/guide/wp-content/uploads/2026/08/260413_2328.jpg |
+
+참고(WakuWaku, 門司港)
+1. 伽哩本舗의 야키카레는 두 출처 모두 손잡이 달린 도기(그라탱) 냄비에 담겨 나옴. 무쇠 철판 그릇 사진은 찾지 못함. ぐるなび 소개 문구에는 "熱々の鉄板で"라고 적혀 있으나 사진은 480px로 작아 쓰지 않음.
+2. 상호는 "カレー本舗"가 아니라 "伽哩本舗 門司港レトロ店"(ぐるなび 표기 "伽リイ本舗")임.

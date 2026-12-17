@@ -236,7 +236,7 @@ const B1 = {
   ],
   b1: "1인 돼지김치찌개 중심 로드샵으로 3~4월 오픈",
   n2: "면적 15~17평은 성장 브랜드 실면적 추정치(평균 연매출 ÷ 3.3㎡당 연매출, 한식2 포맷 비교)에서 잡은 설계 가설. 오피스 맛집 구조는 카카오맵 원문 확인 6곳(2026-12-15). 인테리어 방향은 제안이며 디자인 외주와 1월 확정.",
-  h2: "오피스 상권 김치찌개 맛집은 점심 제공 속도와 저녁 구이로 매출을 나누므로, 창희옥 매장은 실면적 15~17평 소형으로 찌개 화구와 구이 화구를 나눠 설계해야 함",
+  h2: "점심 1인 찌개와 저녁 구이는 조리 속도와 화구가 다르므로, 창희옥 1호점은 실면적 15~17평(가설)에 찌개 화구와 구이 화구를 나눠 설계해야 함",
   photos: [
     ["매장 외관", "멀리서도 김치찌개 집으로 읽히는 간판", "방향(제안): 노포형 간판, 큰 메뉴명"],
     ["내부 좌석", "1인석, 2인석 중심, 저녁 4인 배치", "방향(제안): 스테인리스 테이블, 돌판"],
@@ -552,6 +552,17 @@ B2.board.pics[3] = ["web/ref_pasta.jpg", "", "파스타"];
 B1.photos[0][3] = "매장 내부";
 B2.photos[0][3] = "매장 분위기";
 B2.photos[2][0] = pickFirst(["web/ref_set_meal.jpg"], B2.photos[2][0]); B2.photos[2][3] = "주말 가족 테이블";
+// 우대갈비피자 (피자덕후) 사진: 히어로는 연출 컷, Star 메뉴는 근접 컷
+B2.hero[0] = pickFirst(["web/pizzaduck_udae_2.jpg"], B2.hero[0]);
+B2.thumb = [pickFirst(["web/pizzaduck_udae.jpg"], B2.thumb[0]), ""];
+B2.menus[0][0] = pickFirst(["web/pizzaduck_udae.jpg"], B2.menus[0][0]);
+B2.board.pics[0] = ["web/pizzaduck_udae.jpg", "", "Star 1인 디트로이트 팬 피자"];
+// 퓨전일식: CoCo·요시노야 대신 호주 WakuWaku, 門司港 伽哩本舗 야키카레 (2026-12-17 사용자 지시)
+B3.menus[0][0] = pickFirst(["web/waku_omurice.jpg"], B3.menus[0][0]);
+B3.menus[1][0] = pickFirst(["web/waku_menu_2.jpg"], B3.menus[1][0]);
+B3.menus[2][0] = pickFirst(["web/mojiko_yakicurry_2.jpg", "web/mojiko_yakicurry.jpg"], B3.menus[2][0]);
+B3.menus[3][0] = pickFirst(["web/waku_soup_curry.jpg"], B3.menus[3][0]);
+B3.board.pics = [["web/waku_omurice.jpg", "", "Star 몬스터 오믈렛 카레"], ["web/waku_menu_2.jpg", "", "카레 한 상"], ["web/mojiko_yakicurry.jpg", "", "철판볶음 카레"], ["web/waku_soup_curry.jpg", "", "스프 카레"]];
 // ---------- 1. 표지 ----------
 {
   const s = pres.addSlide({ masterName: "COVER" });
