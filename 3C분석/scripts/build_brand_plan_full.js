@@ -708,7 +708,7 @@ function pageMega2(title) {
   headerBox(s, L, 1.8, tw, 0.45, "본선: 자체 브랜드 (퓨처랩)", RED, 12.5);
   textBox(s, L, 2.25, tw, 1.1, [{ t: "창희옥, 퓨전양식, 퓨전일식 1호점", b: true, s: 11, after: 2 }, { t: "브랜드 자산, 표준 손익 모델로 검증", b: true, s: 11 }], { border: RED, valign: "middle" });
   headerBox(s, L + tw + 0.15, 1.8, tw, 0.45, "보조: 가맹 브랜드 운영 (시범)", NAVY, 12.5);
-  textBox(s, L + tw + 0.15, 2.25, tw, 1.1, [{ t: "컨세션 입찰 앵커용 1~2개 브랜드", b: true, s: 11, after: 2 }, { t: "운영 노하우를 자체 브랜드 표준화에 이전", b: true, s: 11 }], { border: NAVY, valign: "middle" });
+  textBox(s, L + tw + 0.15, 2.25, tw, 1.1, [{ t: "컨세션 입찰 앵커용 1~2개 브랜드", b: true, s: 11, after: 2 }, { t: "가맹점, 운영대행·위탁운영, 인큐베이팅 중 선택", b: true, s: 11, after: 2 }, { t: "운영 노하우를 자체 브랜드 표준화에 이전", b: true, s: 11 }], { border: NAVY, valign: "middle" });
   subhead(s, "가맹 브랜드 선정 기준", L, 3.5, CW);
   const cw = (CW - 0.3) / 3;
   [["유닛 이코노믹스", ["3년 가맹점 순증", "3.3㎡당 매출 상위", "로열티 포함 영업장이익 10% 유지"]],
@@ -751,6 +751,129 @@ function pageInvest(title) {
   s.addShape(pres.shapes.RECTANGLE, { x: L, y: y + 0.05, w: CW, h: 0.55, fill: { color: "D9E2F3" }, line: { color: "D9E2F3" } });
   bigText(s, L + 0.1, y + 0.05, CW - 0.2, 0.55, "핫플레이스 조건: 창희옥은 월매출 3,500만이면 임대료 월 517만 이하에서 영업장이익 10% 유지. 퓨전양식 30평은 1층 핫플레이스에서 월 5,045만 이상 필요해 면적 축소 검토", 10.5, NAVY);
   banner(s, "영업장이익 5%로 낮아지면 회수 기간은 두 배");
+}
+
+// ==================== 브랜드별 월 추정손익 (표준 손익 모델 적용) ====================
+function pagePL(title) {
+  const s = newSlide(title, "모든 숫자는 추정. 월매출은 투자와 수익 장의 기준 경우(창희옥 3,500만, 퓨전양식 4,500만, 퓨전일식 3,800만). 비율은 아모제 표준 손익 모델(원가+인건비 60%, 제경비 10%, GOP 30%, 임대료 등 20%, 영업장이익 10%)이며, 원가 35%와 인건비 25% 배분은 판단(제안). 실제 원가율은 메뉴 확정 뒤 표준 레시피로 산출.");
+  headline(s, "확장 여부를 영업장이익 10%로 판정하므로, 브랜드별 월 추정손익을 표준 손익 모델 항목대로 풀어 원가와 인건비, 임대료 중 어디서 이익이 갈리는지 보여야 함");
+  const rows = [["원가", 0.35], ["인건비", 0.25], ["제경비", 0.10], ["GOP", 0.30], ["임대료 등", 0.20], ["영업장이익", 0.10]];
+  const sales = [["창희옥", 3500], ["퓨전양식", 4500], ["퓨전일식", 3800]];
+  const lw = 6.4;
+  const fmt = v => Math.round(v).toLocaleString("en-US") + "만";
+  const tbl = [["항목 (월, 추정)", "비율", ...sales.map(b => b[0])], ["매출", "100%", ...sales.map(b => fmt(b[1]))]];
+  rows.forEach(r => tbl.push([r[0], Math.round(r[1] * 100) + "%", ...sales.map(b => fmt(b[1] * r[1]))]));
+  const cells = tbl.map((r, k) => r.map((c, j) => (k === 5 || k === 7) ? { t: c, c: RED } : c));
+  table(s, cells, L, 1.85, lw, [1.6, 0.9, 1.3, 1.3, 1.3], { fontSize: 11, headSize: 11, rowH: [0.42, 0.48, 0.48, 0.48, 0.48, 0.48, 0.48, 0.48] });
+  const rx = L + lw + 0.2, rw = CW - lw - 0.2;
+  bigText(s, rx, 1.85, rw, 0.35, "표준 손익 모델 구성", 12, BLACK);
+  s.addChart(pres.charts.DOUGHNUT, [{ name: "표준", labels: ["원가", "인건비", "제경비", "임대료 등", "영업장이익"], values: [35, 25, 10, 20, 10] }], {
+    x: rx, y: 2.2, w: rw, h: 2.9, holeSize: 55, chartColors: ["1F3864", "8EA9DB", "BFBFBF", "A6A6A6", "C00000"],
+    showLegend: true, legendPos: "b", legendFontFace: F, legendFontSize: 9, showPercent: true, dataLabelFontFace: F, dataLabelFontSize: 9, dataLabelColor: "FFFFFF", dataLabelFontBold: true,
+  });
+  s.addShape(pres.shapes.RECTANGLE, { x: L, y: 5.85, w: CW, h: 0.5, fill: { color: "D9E2F3" }, line: { color: "D9E2F3" } });
+  bigText(s, L, 5.85, CW, 0.5, "이익이 갈리는 곳: 핫플레이스 임대료가 20%를 넘으면 원가와 인건비에서 그만큼 줄여야 영업장이익 10% 유지", 11, NAVY);
+  banner(s, "월 영업장이익 창희옥 350만, 퓨전양식 450만, 퓨전일식 380만");
+}
+
+// ==================== 1호점과 표준 유닛 이원화 ====================
+function pageType(title) {
+  const s = newSlide(title, "구조는 사용자 작성 사업전개 전략안의 Type 이원화(A: 핫플레이스·특수상권 직영, B: 오피스·주거 표준 유닛)를 적용. 창희옥 1호점 안국·북촌·성수 핫플레이스 + 오피스 복합상권(사용자 확정 2026-12-17). 운영대행·위탁운영(반가맹)은 직영과 가맹 사이의 운영 형태.");
+  headline(s, "1호점은 핫플레이스에서 브랜드를 알리고 확장 매장은 오피스·주거·컨세션에서 손익을 내야 하므로, 브랜드마다 랜드마크형과 표준 유닛형을 나눠 설계해야 함");
+  const cw = (CW - 0.15) / 2;
+  [["A Type: 랜드마크 1호점", RED, [["역할", "브랜드 인지, 줄 서는 장면, 사진·영상 확산"], ["상권", "핫플레이스, 특수상권 (백화점·몰)"], ["운영", "퓨처랩 직영"], ["메뉴", "Star 메뉴 + 저녁 메뉴·주류 강화"]]],
+   ["B Type: 표준 유닛", NAVY, [["역할", "같은 맛과 손익 재현, 다점포 확장"], ["상권", "오피스·주거, 컨세션 사업장"], ["운영", "직영 추가 → 위탁운영 → 가맹"], ["메뉴", "점심 1인 메뉴 중심, 1팩 제품"]]]].forEach((t, i) => {
+    const x = L + i * (cw + 0.15);
+    headerBox(s, x, 1.85, cw, 0.5, t[0], t[1], 14);
+    t[2].forEach((r, k) => {
+      const y = 2.4 + k * 0.62;
+      headerBox(s, x, y, 1.1, 0.57, r[0], "7F7F7F", 11);
+      s.addShape(pres.shapes.RECTANGLE, { x: x + 1.15, y, w: cw - 1.15, h: 0.57, fill: { color: GRAY }, line: { color: GRAY } });
+      bigText(s, x + 1.15, y, cw - 1.15, 0.57, r[1], 11, BLACK);
+    });
+  });
+  subhead(s, "브랜드별 적용", L, 4.95, CW);
+  const bw = (CW - 0.3) / 3;
+  [["창희옥", "A: 안국·북촌·성수 1호점", "B: 오피스 1인 찌개, 컨세션 정식"], ["퓨전양식", "A: 주거·대학가 1호점", "B: 1인 팬 피자 + 함박 단품"], ["퓨전일식", "A: 대학가·번화가 1호점", "B: 카레 1인 단품"]].forEach((b, i) => {
+    const x = L + i * (bw + 0.15);
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 5.3, w: bw, h: 1.05, fill: { color: WHITE }, line: { color: NAVY, width: 1 } });
+    bigText(s, x, 5.33, bw, 0.32, b[0], 12.5, NAVY);
+    bigText(s, x, 5.65, bw, 0.3, b[1], 10, RED);
+    bigText(s, x, 5.97, bw, 0.3, b[2], 10, BLACK);
+  });
+  banner(s, "A 랜드마크로 알리고, B 표준 유닛으로 번다");
+}
+
+// ==================== 퓨처랩 조직도 (사업전략안 6장 형식) ====================
+function pageOrgChart(title) {
+  const s = newSlide(title, "형식은 사용자 작성 '외식 프랜차이즈 사업전략안' 19쪽 가맹본부 조직도. 인원과 시기는 사용자 확정(2026-12-07): 메뉴 개발자 2명(한식·일식, 양식·패스트캐주얼), 운영팀장, 주방관리, 바이럴 마케팅 각 1명, 디자인 외주 뒤 채용, 상권 개발·가맹 영업은 가맹 전개 시 1명. 협업 조직은 2027 경영계획 기준(통합구매 경영기획실 구매팀, 위생·외부 제조업체 검수 컨세션본부 퀄리티실).");
+  headline(s, "브랜드 3개를 3~9월에 순차로 열려면 메뉴 개발, 직영 운영, 마케팅 핵심 인력부터 갖춰야 하므로, 메뉴 개발자 2명을 1월에, 운영·마케팅 인력을 1~2월에 채용해야 함");
+  const top = 1.78, mainW = 6.75, colW = (mainW - 0.25) / 6;
+  s.addShape(pres.shapes.RECTANGLE, { x: L, y: top, w: mainW, h: 0.38, fill: { color: "000000" }, line: { color: "000000" } });
+  bigText(s, L, top, mainW, 0.38, "퓨처랩 (사업부장)", 12.5, WHITE);
+  const cx = L + mainW + 0.1, cW = CW - mainW - 0.1;
+  s.addShape(pres.shapes.RECTANGLE, { x: cx, y: top, w: cW, h: 0.38, fill: { color: "F4B183" }, line: { color: "F4B183" } });
+  bigText(s, cx, top, cW, 0.38, "협업 조직", 12, BLACK);
+  const cols = [
+    ["메뉴 개발", "한식·일식 1명\n양식 1명", "1월 채용", ["대표 메뉴 개발", "표준 레시피", "원가율 체크", "1팩 제품 개발"], ["메뉴개발", "조리교육"]],
+    ["직영 운영", "운영팀장 1명\n주방관리 1명", "1~2월 채용", ["점포 계약", "오픈 세팅, QSC", "손익 (BEP)", "점장 교육"], ["직영운영", "QSC관리"]],
+    ["점장·주방", "브랜드별\n각 1명", "오픈 2개월 전", ["매장 운영", "데일리체크표", "가중목 관리", "직원 교육"], ["매장운영", "인력관리"]],
+    ["마케팅", "바이럴 1명", "2월 채용", ["오픈 전 시딩", "리뷰 관리", "인플루언서", "지표 분석"], ["바이럴", "브랜드홍보"]],
+    ["디자인", "외주 → 채용", "1월 착수", ["BI, SI", "인테리어 기준", "메뉴판, 홍보물", "현장 감리"], ["브랜딩", "공간디자인"]],
+    ["점포개발", "가맹 전개 시\n1명", "직영 1년 뒤", ["상권 분석", "점주 상담", "가맹 계약", "정보공개서"], ["점포개발", "가맹영업"]],
+  ];
+  cols.forEach((c, i) => {
+    const x = L + i * (colW + 0.05);
+    const later = i === 5;
+    headerBox(s, x, top + 0.48, colW, 0.38, c[0], later ? "7F7F7F" : "404040", 11);
+    s.addShape(pres.shapes.RECTANGLE, { x, y: top + 0.92, w: colW, h: 0.55, fill: { color: later ? "D9D9D9" : "FFFF00" }, line: { color: RED, width: 1 } });
+    bigText(s, x, top + 0.92, colW, 0.55, c[1], 9.5, RED);
+    bigText(s, x, top + 1.5, colW, 0.26, c[2], 9, later ? MID : RED);
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: top + 1.82, w: colW, h: 1.35, fill: { color: WHITE }, line: { color: "7F7F7F", width: 0.75 }, rectRadius: 0.08 });
+    textBox(s, x, top + 1.82, colW, 1.35, c[3].map(t => ({ t, b: true, s: 9, after: 1 })), { valign: "middle", margin: [2, 3, 2, 3] });
+    chevron(s, x, top + 3.32, colW + 0.03, 0.42, c[4].join(", "), 8.5, later ? "A6A6A6" : NAVY);
+  });
+  [["경영기획실 구매팀", "통합구매, 1팩 업체 발굴"], ["컨세션본부 퀄리티실", "위생 점검, OEM 검수"], ["경영기획실", "점포 계약, 투자 승인"], ["경영지원", "재무, 인사"], ["컨세션사업본부", "모델샵 뒤 컨세션 출점·운영"]].forEach((c, i) => {
+    const y = top + 0.48 + i * 0.66;
+    headerBox(s, cx, y, cW, 0.3, c[0], "C55A11", 10);
+    s.addShape(pres.shapes.RECTANGLE, { x: cx, y: y + 0.3, w: cW, h: 0.32, fill: { color: WHITE }, line: { color: "C55A11", width: 0.75 } });
+    bigText(s, cx, y + 0.3, cW, 0.32, c[1], 9.5, BLACK);
+  });
+  s.addShape(pres.shapes.RECTANGLE, { x: L, y: 5.68, w: CW, h: 0.62, fill: { color: GRAY }, line: { color: GRAY } });
+  bigText(s, L, 5.68, CW, 0.62, "2027년 2월까지 사업부장 포함 6명, 디자인 외주   |   점장·주방은 브랜드 오픈 2개월 전   |   점포개발·가맹영업은 직영 1년 운영 뒤", 10.5, NAVY);
+  banner(s, "메뉴 개발 1월, 운영·마케팅 1~2월 채용");
+}
+
+// ==================== 업무분장표 (사업전략안 6장 형식) ====================
+function pageDuties(title) {
+  const s = newSlide(title, "형식은 사용자 작성 '외식 프랜차이즈 사업전략안' 20쪽 본부 부서별 업무 분장. 내용은 퓨처랩 직무 기준(메뉴 개발, 직영 운영, 마케팅, 디자인, 사업기획, 점포개발). 1팩 제품 개발은 사용자 지시(2026-12-17), 월별 실행목표·데일리체크표·메뉴엔지니어링표·가중목은 회장 임원 교육 자료.");
+  headline(s, "소수 인원으로 브랜드 3개를 순차로 열므로, 직무마다 업무를 처음부터 명확히 나눠 책임이 겹치거나 빠지지 않게 해야 함");
+  const half = (CW - 0.2) / 2;
+  const left = [
+    ["메뉴\n개발", "메뉴개발\n조리교육\n1팩 개발", ["대표 메뉴 개발, 기존 메뉴 리뉴얼", "표준 레시피, 조리 매뉴얼 확립", "원가율 수시 체크 (구매팀 협업)", "1팩 제품 개발, 사업부 히트메뉴 지원"]],
+    ["직영\n운영", "직영관리\n오픈교육\nQSC", ["상권 선정, 점포 계약 (경영기획실 협업)", "신규 매장 오픈 세팅, 오픈 교육", "QSC 점검, 손익 (BEP) 집계", "월별 실행목표, 데일리체크표 관리"]],
+    ["점장\n주방", "매장운영\n인력관리", ["가중목 설정, 메뉴엔지니어링표 작성", "업셀링 교육, 직원 채용과 교육", "발주, 재고, 표준 레시피 준수", "위생 점검 (퀄리티실 기준)"]],
+  ];
+  const right = [
+    ["사업\n기획", "사업기획\n협력제휴", ["사업 계획, 검증 지표 기준 (판정은 경영기획실)", "1월 창희옥 시제품 주관", "협력업체 발굴, 가맹 브랜드 시범 협의", "유관 조직 협의 (컨세션사업본부 등)"]],
+    ["마케팅", "바이럴\n리뷰관리", ["오픈 전 Star 메뉴 촬영, SNS 시딩", "네이버 플레이스, 카카오맵 리뷰 관리", "인플루언서, 체험단 (중간 판정 뒤)", "리뷰, 재방문, 대기시간 지표 분석"]],
+    ["디자인\n점포개발", "브랜딩\n공간디자인\n상권분석", ["BI, SI 개발, 인테리어·간판·VMD 기준", "메뉴판, 홍보물 편집 디자인", "현장 공사 감리 지원", "가맹 전개 시: 상권 분석, 점주 계약, 정보공개서"]],
+  ];
+  [[left, L], [right, L + half + 0.2]].forEach(([rows, x0]) => {
+    headerBox(s, x0, 1.8, 0.8, 0.36, "팀", "595959", 10.5);
+    headerBox(s, x0 + 0.82, 1.8, 1.05, 0.36, "업무분장", "595959", 10.5);
+    headerBox(s, x0 + 1.89, 1.8, half - 1.89, 0.36, "퓨처랩", "595959", 10.5);
+    rows.forEach((r, k) => {
+      const y = 2.2 + k * 1.38;
+      s.addShape(pres.shapes.RECTANGLE, { x: x0, y, w: 0.8, h: 1.34, fill: { color: GRAY }, line: { color: "BFBFBF" } });
+      bigText(s, x0, y, 0.8, 1.34, r[0], 11, BLACK);
+      s.addShape(pres.shapes.RECTANGLE, { x: x0 + 0.82, y, w: 1.05, h: 1.34, fill: { color: WHITE }, line: { color: "BFBFBF" } });
+      bigText(s, x0 + 0.82, y, 1.05, 1.34, r[1], 9.5, NAVY);
+      s.addShape(pres.shapes.RECTANGLE, { x: x0 + 1.89, y, w: half - 1.89, h: 1.34, fill: { color: WHITE }, line: { color: "BFBFBF" } });
+      textBox(s, x0 + 1.89, y, half - 1.89, 1.34, r[2].map(t => ({ t, b: true, s: 9.5, after: 2 })), { valign: "middle", margin: [3, 6, 3, 6] });
+    });
+  });
+  banner(s, "직무별 업무 분장으로 소수 인원 운영 체계 구축");
 }
 
 pageWhyNow();
@@ -974,6 +1097,7 @@ pageWhyNow();
 }
 
 pageEdge("4. 브랜드 선정");
+pageType("4. 브랜드 선정");
 // ---------- 본문 브랜드 3장 (사진, 도표 위주) ----------
 function vConcept(b) {
   const s = newSlide(b.title, b.n1);
@@ -1153,6 +1277,7 @@ pageMega2("7. 마르쉐 키친과 메가프랜차이즈");
 }
 
 pageInvest("8. 검증 기준과 손익");
+pagePL("8. 검증 기준과 손익");
 {
 // ---------- 12. 운영 원칙 ----------
 {
@@ -1269,87 +1394,9 @@ pageMarketing("9. 운영, 공급, 마케팅");
 
 
 }
-// ---------- 본문 5. 조직 ----------
-{
-  const s = newSlide("11. 조직", "채용 순서는 사용자 확정(2026-12-07). 1차 3개 브랜드는 브랜드별 전담 조직, 재무·인사·구매만 공유(2026-12-17 사용자 결정). 한식·일식 메뉴 개발자는 창희옥 오픈 지원 뒤 퓨전일식 개발로 넘어감(오픈 순서에 따른 판단). 인원과 투자 표는 부록 11.");
-  headline(s, "재무, 인사, 구매만 공유하고 나머지는 브랜드별 전담으로 두므로, 메뉴 개발자 2명을 1월에 먼저 뽑아 오픈 순서대로 맡기고 매장 인력은 오픈 2개월 전에 채워야 함");
-  const top = { x: L + CW / 2 - 1.6, y: 1.85, w: 3.2, h: 0.55 };
-  headerBox(s, top.x, top.y, top.w, top.h, "퓨처랩 사업부장", NAVY, 14);
-  s.addShape(pres.shapes.LINE, { x: L + CW / 2, y: top.y + top.h, w: 0, h: 0.3, line: { color: BLACK, width: 1.25 } });
-  const bw = (CW - 0.4) / 3, by = 2.85;
-  s.addShape(pres.shapes.LINE, { x: L + bw / 2, y: 2.7, w: CW - bw, h: 0, line: { color: BLACK, width: 1.25 } });
-  const teams = [
-    ["창희옥 팀", "한식·일식 메뉴 개발자 (사업부장 주관 시제품)", "점장, 주방 책임자", "3~4월 오픈"],
-    ["퓨전양식 팀", "양식 메뉴 개발자", "점장, 주방 책임자", "5~6월 오픈"],
-    ["퓨전일식 팀", "한식·일식 메뉴 개발자 (창희옥 오픈 뒤 전환)", "점장, 조리 바 인력", "8~9월 오픈"],
-  ];
-  teams.forEach((t, i) => {
-    const x = L + i * (bw + 0.2);
-    s.addShape(pres.shapes.LINE, { x: x + bw / 2, y: 2.7, w: 0, h: 0.15, line: { color: BLACK, width: 1.25 } });
-    headerBox(s, x, by, bw, 0.45, t[0], i === 0 ? RED : NAVY, 13);
-    textBox(s, x, by + 0.45, bw, 1.4, [
-      { t: "메뉴: " + t[1], s: 10.5, after: 4 },
-      { t: "매장: " + t[2], s: 10.5, after: 4 },
-      { t: t[3], s: 11, c: RED },
-    ], { border: NAVY, valign: "middle" });
-  });
-  const cy = 4.9, cw2 = (CW - 0.2) / 2;
-  headerBox(s, L, cy, cw2, 0.38, "공통 운영 (퓨처랩)", "7F7F7F", 11.5);
-  textBox(s, L, cy + 0.38, cw2, 1.05, [
-    { t: "운영팀장, 주방관리 각 1명 (1~2월)", b: true, s: 10.5, after: 3 },
-    { t: "바이럴 마케팅 1명 (2월), 디자인 외주 (1월 착수)", b: true, s: 10.5 },
-  ], { border: "7F7F7F", valign: "middle" });
-  headerBox(s, L + cw2 + 0.2, cy, cw2, 0.38, "공유 기능 (경영지원)", "7F7F7F", 11.5);
-  textBox(s, L + cw2 + 0.2, cy + 0.38, cw2, 1.05, [
-    { t: "재무, 인사 (경영지원)", s: 11, after: 2 },
-    { t: "통합구매 (경영기획실 구매팀), 위생·업체 검수 (퀄리티실)", s: 10, after: 3 },
-    { t: "상권 개발·가맹 영업은 가맹 전개 시점에 채용", s: 10, c: MID },
-  ], { border: "7F7F7F", valign: "middle" });
-  banner(s, "메뉴 개발자 2명 1월 채용, 매장 인력은 브랜드별");
-}
 
-{
-// ---------- 16. 향후 추진 방향: 조직 구성 ----------
-{
-  const s = newSlide("11. 조직", "인원 구성은 2026-12-07 사용자 확정: 먼저 한식·일식, 양식·패스트캐주얼 메뉴 개발자 각 1명, 사업 준비 중 직영 관리 운영팀장 1명, 직영 관리 주방관리 1명, 바이럴 마케팅 1명, 디자인은 외주 후 필요 시점 채용, 가맹사업 전개 시 상권 개발 및 가맹 영업 1명. 쌀국수는 퓨처랩 보유 레시피로 메뉴 개발자 2명이 함께 개발, 어려우면 채용 또는 외부 브랜드 콜라보 협의(2026-12-07 2차). 메뉴 개발자는 12월 보고 직후 채용에 착수하고, 합류 전 1월 시제품은 사업부장이 주관(판단). 운영 인력은 2월 전 합류가 필요(판단). 하반기 확장 인력은 컨세션사업본부 오픈 지원과 함께 협의. 조직도 형식은 사용자 작성 전략안 18쪽 참고. 파일럿샵과 확장 매장 인력(점장, 주방 책임자, 홀)은 매장 인건비로 따로 잡는다. 직무별 업무 분장은 부록 4.");
-  headline(s, "메뉴 개발자 2명을 먼저 채용하고, 사업 준비 단계에서 운영팀장, 주방관리, 바이럴 마케팅 담당을 채용하며, 디자인은 외주로 시작해야 함");
-  subhead(s, "퓨처랩 조직 구성 (안)");
-  s.addShape(pres.shapes.RECTANGLE, { x: L, y: 2.12, w: 7.2, h: 0.4, fill: { color: BLACK }, line: { color: BLACK } });
-  s.addText("퓨처랩 (사업부장)", { x: L, y: 2.12, w: 7.2, h: 0.4, fontFace: F, fontSize: 12.5, bold: true, color: WHITE, align: "center", valign: "middle", margin: 0, isTextBox: true });
-  s.addShape(pres.shapes.RECTANGLE, { x: L + 7.35, y: 2.12, w: CW - 7.35, h: 0.4, fill: { color: "F4B183" }, line: { color: "F4B183" } });
-  s.addText("협업 조직", { x: L + 7.35, y: 2.12, w: CW - 7.35, h: 0.4, fontFace: F, fontSize: 12.5, bold: true, color: BLACK, align: "center", valign: "middle", margin: 0, isTextBox: true });
-  const teams = [
-    ["메뉴 개발", ["한식·일식 1명", "(창희옥, 퓨전일식)", "양식·패스트캐주얼 1명", "(퓨전양식, 마르쉐 키친)", "2차 베트남은 2명 공동"], "12월~1월 채용", NAVY],
-    ["직영 관리", ["운영팀장 1명", "주방관리 1명", "파일럿샵 점장 (매장 인력)"], "1~2월 채용", NAVY],
-    ["마케팅", ["바이럴 마케팅 1명"], "1~2월 채용", NAVY],
-    ["디자인", ["공간·편집 디자인"], "외주 → 필요 시 채용", MID],
-    ["상권 개발", ["상권 개발·가맹 영업 1명"], "점주 운영 매장 모집 시", MID],
-  ];
-  const tw = 1.38, tg = 0.075;
-  teams.forEach((t, i) => {
-    const x = L + i * (tw + tg);
-    headerBox(s, x, 2.68, tw, 0.4, t[0], t[3], 11.5);
-    textBox(s, x, 3.12, tw, 0.3, [{ t: t[2], c: t[3] === NAVY ? RED : MID, s: 9.5 }], { align: "center", valign: "middle", margin: 0 });
-    textBox(s, x, 3.46, tw, 1.55, t[1].map(v => ({ t: v, s: 9.5, after: 4 })), { border: BLACK, align: "center", valign: "middle", margin: [3, 2, 3, 2] });
-  });
-  const cx = L + 7.35, cw2 = CW - 7.35;
-  [["경영기획실 구매팀", "통합구매, OEM 업체"], ["컨세션사업본부", "컨세션 출점, 운영"], ["경영기획실", "점포 계약, 투자 승인, 인사"]].forEach((c, i) => {
-    const yy = 2.68 + i * 0.8;
-    headerBox(s, cx, yy, cw2, 0.34, c[0], "C55A11", 10.5);
-    textBox(s, cx, yy + 0.34, cw2, 0.38, [{ t: c[1], s: 9.5 }], { border: BLACK, align: "center", valign: "middle", margin: 0 });
-  });
-  table(s, [
-    ["단계", "인원", "구성"],
-    ["1순위 (12~1월)", "2명", "한식·일식 메뉴 개발자 1명, 양식·패스트캐주얼 메뉴 개발자 1명 (사업부장 포함 3명)"],
-    ["사업 준비 (1~2월)", "3명 + 디자인 외주", "운영팀장 1명, 주방관리 1명, 바이럴 마케팅 1명. 누계 사업부장 포함 6명"],
-    ["하반기 확장 (4분기~)", "브랜드별", "직영 추가점 운영 인력"],
-    ["다점포 (2028 이후)", "단계별", "상권 개발·영업 1명(점주 모집 시), 디자인 채용, SV(슈퍼바이저)"],
-  ], L, 5.1, CW, [1.85, 1.9, 5.98], { fontSize: 9.5, headSize: 10, rowH: 0.27 });
-  banner(s, "2027년 2월까지 사업부장 포함 6명 구성, 디자인은 외주");
-}
-
-
-}
+pageOrgChart("11. 조직");
+pageDuties("11. 조직");
 {
 // ---------- 8. 리스크 및 대응 ----------
 {
@@ -1633,35 +1680,6 @@ aDetail(B1, 8); aDetail(B2, 9); aDetail(B3, 10);
   banner(s, "직영 추가·표준화 → 모델샵·컨세션 → 다점포 확장");
 }
 
-{
-// ---------- 부록 4. 직무별 업무 분장 ----------
-{
-  const s = newSlide("부록 12. 직무별 업무 분장", "업무 분장 형식은 사용자 작성 전략안 19쪽 참고. 2026-12-07 확정 인원 구성에 맞춰 다시 짰다.");
-  headline(s, "조직이 작은 만큼 직무별 업무 분장을 처음부터 명확히 정해, 1차 브랜드 3개를 순차로 열어도 책임이 겹치거나 빠지지 않게 해야 함");
-  subhead(s, "퓨처랩 직무별 업무 분장");
-  const left = [
-    ["메뉴 개발\n(2명)", "한식·일식\n양식·패스트\n캐주얼", ["대표 메뉴 개발과 메뉴 리뉴얼", "표준 레시피, 조리 매뉴얼 작성", "원가율 관리, 구매팀과 식자재 선정", "OEM 반제품 품질 확인(블라인드 시식)", "오픈 조리 교육과 현장 지원"]],
-    ["직영 관리\n(2명)", "운영팀장\n주방관리", ["운영팀장: 상권 선정, 점포 계약(경영기획실 협업)", "운영팀장: 오픈 세팅, QSC 점검, 손익(BEP) 집계", "운영팀장: 점장, 직원 채용과 교육", "주방관리: 주방 세팅, 조리 품질, 위생", "주방관리: 발주, 재고, 정량 레시피 준수 점검", "직영 추가점, 컨세션 매장 오픈 지원"]],
-  ];
-  const right = [
-    ["마케팅\n(바이럴)", "바이럴\n리뷰 관리", ["대표 메뉴 중심 SNS, 리뷰 채널 운영", "오픈 시 상권 안내, 지역 매장 마케팅(LSM)", "인플루언서, 체험단은 3개월 중간 판정 통과 뒤 집행", "리뷰, 재방문 지표 분석"]],
-    ["디자인\n(외주 → 채용)", "브랜딩\n공간 디자인", ["BI, SI 개발", "인테리어, 간판, VMD 기준 수립", "메뉴판, 홍보물 등 편집 디자인", "현장 공사 감리 지원"]],
-  ];
-  const drawSide = (rows, x, w) => {
-    const body = [["직무", "업무", "세부 업무"]].concat(rows.map(r => [r[0], r[1], { lines: r[2].map(t => ({ t, b: true })) }]));
-    table(s, body, x, 2.12, w, [1.05, 1.1, w - 2.15], { fontSize: 9.5, headSize: 10, rowH: [0.32, 1.38, 1.85], center: false });
-  };
-  drawSide(left, L, 4.78);
-  drawSide(right, L + 4.95, CW - 4.95);
-  textBox(s, L, 5.72, CW, 0.66, [
-    { t: "사업부장: 사업 계획, 1월 창희옥 시제품 주관과 보유 레시피 인계, 검증 지표 기준(판정은 경영기획실 집계), 협력업체 발굴, 유관 조직 협의", b: true, s: 10, after: 2 },
-    { t: "상권 개발·가맹 영업(점주 운영 매장 모집 시 1명): 출점 상권 분석, 점주 상담과 계약, 정보공개서 등록 실무", b: true, s: 10 },
-  ], { fill: GRAY, valign: "middle" });
-  banner(s, "직무별 업무 분장 확정을 통한 소인원 운영 체계 구축");
-}
-
-
-}
 (async () => {
   await pres.writeFile({ fileName: OUT });
   if (THEME_JS) {
