@@ -69,3 +69,9 @@
 참고(WakuWaku, 門司港)
 1. 伽哩本舗의 야키카레는 두 출처 모두 손잡이 달린 도기(그라탱) 냄비에 담겨 나옴. 무쇠 철판 그릇 사진은 찾지 못함. ぐるなび 소개 문구에는 "熱々の鉄板で"라고 적혀 있으나 사진은 480px로 작아 쓰지 않음.
 2. 상호는 "カレー本舗"가 아니라 "伽哩本舗 門司港レトロ店"(ぐるなび 표기 "伽リイ本舗")임.
+
+## 3차 추가 (2026-12-17, 창희옥 돼지오징어 김치볶음 참고 컷)
+
+| 파일 | 내용 | 출처 페이지 | 이미지 URL |
+| --- | --- | --- | --- |
+| ref_osam_kimchi.jpg | 오삼불고기(오징어, 돼지고기, 떡, 애호박) 무쇠 철판 컷, 콩나물·파채 위에 올림, 45도 촬영, 1000x667. 레시피 사이트 전문 촬영. 김치는 사진에 안 보임, 철판 나무 손잡이에 작은 각인(MOMMY'S POT) 있음. 수집 2026-12-17, 용도 창희옥 돼지오징어 김치볶음 참고 컷 | https://seonkyounglongest.com/osam-bulgogi/ (Seonkyoung Longest, Osam Bulgogi Recipe & Video) | https://seonkyounglongest.com/wp-content/uploads/2021/01/Osam-Bulgogi-16-mini.jpg |
