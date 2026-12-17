@@ -1,0 +1,48 @@
+# 웹 참고 사진 출처 (2026-12-17 수집)
+
+| 파일 | 내용 | 출처 페이지 | 이미지 URL |
+| --- | --- | --- | --- |
+| samsan_jjigae.jpg | 삼산회관 돼지김치찌개, 냄비 1개와 1인 수저·공깃밥·소주잔 상차림 (냄비 인분 표기는 확인 안 됨). 매장 등록 사진 | https://daangn.com/kr/local-profile/%EC%82%BC%EC%82%B0%ED%9A%8C%EA%B4%80-r5q6oxqtttd1/ (당근, 삼산회관 보령대천) | https://img.kr.gcp-karroter.net/business-profile/bizPlatform/profile/3475901/1754799268614/ZWY3MGQ4OWZjOTkwZDM5ZGQ0NjYwZjQxZmQxNzEyYzAwN2Y4OWFiYTZiMDIzZTU2M2FkODY3NzE5NjZhZWU0OV81LmpwZWc=.jpeg?q=95 |
+| samsan_gui.jpg | 삼산회관 돼지김치구이, 무쇠 철판 | https://daangn.com/kr/local-profile/%EC%82%BC%EC%82%B0%ED%9A%8C%EA%B4%80-r5q6oxqtttd1/ (당근, 삼산회관 보령대천) | https://img.kr.gcp-karroter.net/business-profile/bizPlatform/profile/3475901/1760093114840/SFY3eWdjQWhUWVB5WXA2ZFpTc1p2.jpeg?q=95 |
+| samsan_store.jpg | 삼산회관 천안신방점 외관 (간판, 김치찌개·김치구이 창문 문구) | https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%82%B0%ED%9A%8C%EA%B4%80-%EC%B2%9C%EC%95%88%EC%8B%A0%EB%B0%A9%EC%A0%90-ctyt2pdi5fwn/ (당근, 삼산회관 천안신방점) | https://img.kr.gcp-karroter.net/businessPlatform/bizPlatform/profile/center_biz_12805612/1734399634305/d169f8a7ae22c2ef1ecc6d3a8143628b3c043ab6ce12101faf8fb2a672958aa1.jpeg?q=95 |
+| samsan_spread.jpg | 삼산회관 상차림 연출 사진: 김치찌개·부대찌개 냄비 2개, 치즈 돼지김치구이 철판, 계란말이(로고 접시) | https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%82%B0%ED%9A%8C%EA%B4%80-%EC%8B%A0%EB%B6%88%EB%8B%B9%EC%A0%90-1909899/ (당근, 삼산회관 신불당점) | https://dnvefa72aowie.cloudfront.net/capri/bizPlatform/profile/1097277/1683272247278/SU1HXzExMTIuanBlZw==.jpeg?q=95 |
+| bikkuri_hamburg.jpg | びっくりドンキー 레귤러 버그 디시(함박·밥·샐러드 원플레이트, 나무 접시). 공식 메뉴 이미지, 투명 배경을 흰색으로 채움 | https://www.bikkuri-donkey.com/menu/menu_1/ (공식 사이트) | https://www.bikkuri-donkey.com/control-panel/uploads/2022/03/1_RegularBurgDish.png |
+| kozy_steak.jpg | 코지하우스 10달러 스테이크 (무쇠 팬, 파인애플·옥수수·구운 채소). 고객 후기 사진 | https://www.daangn.com/kr/local-profile/%EC%BD%94%EC%A7%80%ED%95%98%EC%9A%B0%EC%8A%A4-%EC%95%88%EC%84%B1%EA%B3%B5%EB%8F%84%EC%A0%90-63prpnjms6g1/ (당근, 코지하우스 안성공도점) | https://img.kr.gcp-karroter.net/local_business_ugc/local_business_ugc/undefined/4474580/1760249906737/NzFiMTkzNTZmZTZjMTFkYWIzMWI0MDU1ZjhmZTQ0MTFkZThhMzcxOGJkODJhODI5MjJmZjljODU3M2YxMGM4ZV8wLmpwZWc=.jpeg?q=95 |
+| kozy_store.jpg | 코지하우스 울산북구점 실내 (COZY HOUSE STEAK PASTA PIZZA 벽면, 우드 테이블). 고객 후기 사진 | https://www.daangn.com/kr/local-profile/%EC%BD%94%EC%A7%80%ED%95%98%EC%9A%B0%EC%8A%A4%EC%9A%B8%EC%82%B0%EB%B6%81%EA%B5%AC%EC%A0%90-6djf57ohn6vf/ (당근, 코지하우스 울산북구점) | https://img.kr.gcp-karroter.net/local_business_ugc/local_business_ugc/undefined/2122703/1780286575445/amtnRlplNlI0cGhZQ2FxM3RpM0FS.jpeg?q=95 |
+| pizzaduck_detroit.jpg | 피자덕후 피자힙 압구정점 디트로이트 피자 (할라피뇨·피망, 치즈 크러스트 가장자리, 사각 팬과 랙). 뽈레 사용자 리뷰 사진 | https://polle.com/place/58RTe7/%ED%94%BC%EC%9E%90%EB%8D%95%ED%9B%84%20%ED%94%BC%EC%9E%90%ED%9E%99 (뽈레, 피자덕후 피자힙 압구정점, 폐점 표시) | https://d2uja84sd90jmv.cloudfront.net/posts/photos/tHHX_H1PQLubaf1ONWkQIg/m.jpg |
+| pizzahip_detroit.jpg | 피자덕후 피자힙 압구정점 디트로이트 피자 (소고기 글레이즈 토핑, 랙 서빙). 고객 후기 사진 | https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%9E%90%EB%8D%95%ED%9B%84-%ED%94%BC%EC%9E%90%ED%9E%99-%EC%95%95%EA%B5%AC%EC%A0%95%EC%A0%90-6rp2fwvgqgsw/ (당근, 피자덕후 피자힙 압구정점) | https://img.kr.gcp-karroter.net/local_business_ugc/local_business_ugc/undefined/15444277/1732754414041/ZmI0NGI3ZDFlZDVlMzMzNjRlZjFhNTBkOTk5NGNlMzljOGFhNTAzY2M3YmVhMWViZWNmZTBhNTg3Yjk2YTE3M18wLmpwZWc=.jpeg?q=95 |
+
+참고
+1. 피자덕후와 피자힙은 같은 브랜드("피자덕후 피자힙", 생활의 달인 출연 셰프의 디트로이트 피자 펍)임. 두 파일 모두 이 브랜드 사진이고, 뽈레에는 압구정점과 송리단길점이 폐점으로 표시돼 있음.
+2. 삼산회관 공식 홈페이지는 찾지 못함. 사진은 당근 동네업체의 가맹점 등록 사진(점주 등록)임.
+3. 모든 파일은 긴 변 1200px 이하, JPEG 품질 85로 저장함.
+
+## 2차 교체 (2026-12-17, 창희옥·퓨전양식 메뉴컷, 전문 촬영 위주)
+
+| 파일 | 내용 | 출처 페이지 | 이미지 URL |
+| --- | --- | --- | --- |
+| samsan_jjigae.jpg | 삼산회관 돼지김치찌개 국자 컷, 뒤로 김치구이 철판. 기사 사진(삼산회관 제공), 테두리 4px 잘라냄 | https://www.sidae.com/article/2022032016368076286 (머니S/시대, 2022-03-20) | https://menu.sidae.com/cdn-cgi/image/fit=cover,f=auto,g=face,width=891,height=593,dpr=1,quality=90/moneyweek/thumb/2022/03/20/05/2022032016368076286_2.jpg |
+| samsan_gui.jpg | 삼산회관 돼지김치구이 철판 중심 전체 상차림(김치찌개, 계란말이, 주먹밥), 위에서 촬영 | https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%82%B0%ED%9A%8C%EA%B4%80-ke2439kuy235/ (당근, 삼산회관 군산 수송동 업체 등록 사진) | https://dnvefa72aowie.cloudfront.net/capri/bizPlatform/profile/16550139/1679367933119/QzUzNjU4NEUtRUQ1MS00ODU0LUExMzMtMzg3MEZFNzYxQUJELmpwZWc=.jpeg |
+| samsan_spread.jpg | 삼산회관 전체메뉴컷: 김치구이 철판(계란말이·주먹밥 둘레), 부대 김치찌개, 김가루 주먹밥, 계란말이 | 위와 같음 | https://dnvefa72aowie.cloudfront.net/capri/bizPlatform/profile/16550139/1679367932478/Q0NGN0IyNUYtNDNCQy00MzIyLThGNjAtNTMwMzU4RDIzQTlFLmpwZWc=.jpeg |
+| ref_squid_bulgogi.jpg | 해탄 돌판 오징어볶음 + 오징어튀김 + 수육 스튜디오 컷(회색 배경, 위에서 촬영) | https://www.daangn.com/kr/local-profile/%EA%B0%84%EC%84%9D%EC%97%AD-%EB%A7%9B%EC%A7%91-%ED%95%B4%ED%83%84-%EA%B0%84%EC%84%9D%EC%97%AD%EC%A0%90-553kgw5w3asu/ (당근, 해탄 간석역점 업체 등록 사진) | https://img.kr.gcp-karroter.net/business-profile/business-profile/44564269/1770620042193/RklMRV9LSVRfOTk0MDgyMjc0NTk3Njc4Nw==.jpeg |
+| ref_budae_jjigae.jpg | 놀부부대찌개 냄비 스튜디오 컷(햄, 소시지, 라면, 콩) | https://www.newswire.co.kr/newsRead.php?no=961451 (뉴스와이어, 놀부 보도자료) | https://file.newswire.co.kr/data/datafile2/data/2023/10/2948859898_20231018164531_7103068660.jpg |
+| pizzahip_detroit.jpg | Buddy's Pizza 디트로이트 사각 피자, 팬과 식기 세팅(위에서 촬영). 피자덕후 피자힙 대체 | https://buddyspizza.com/menu/ (Buddy's Pizza 공식) | https://buddyspizza.com/wp-content/uploads/2022/10/buddys-pizza-overhead-metal-01.1.jpg |
+| pizzaduck_detroit.jpg | Buddy's Pizza 사각 팬 페퍼로니 디트로이트 피자 + 샐러드 + 브레드스틱 | https://buddyspizza.com/menu/ (Buddy's Pizza 공식) | https://buddyspizza.com/wp-content/uploads/2025/04/locations_background.jpg |
+| ref_pasta.jpg | 롤링파스타 토마토 스파게티 메뉴 컷 | https://rolling-pasta.com/ (롤링파스타 공식, 더본코리아) | http://rolling-pasta.com/_imgs/intro_slide2_v260805.jpg |
+| ref_slice_pizza.jpg | 고피자 1인 피자 조각 치즈 늘어남 컷, 둥근 모서리 테두리 잘라냄 | https://gopizza.kr/ (고피자 공식) | https://gopizza-homepage.s3.ap-northeast-2.amazonaws.com/brand_main_youtube/202303/1679382218-41.webp |
+| ref_set_meal.jpg | 셰어 테이블 컷: 파스타, 스테이크, 피자, 새우구이, 소시지, 샐러드, 맥주(함박 없음) | https://prtimes.jp/main/html/rd/p/000000109.000030576.html (PR TIMES, シュマッツ 코쿤시티점 오픈 보도자료) | https://prcdn.freetls.fastly.net/release_image/30576/109/30576-109-f9302c3199f8cf2ee83d86a76ea48259-3900x2600.jpg |
+| kozy_steak.jpg | 코지하우스 10달러 스테이크 팬 + 사각 피자 + 킬바사 파스타 + 로제 파스타 테이블. 고객 후기 사진(공식 사이트가 자동 접근 거부) | https://www.daangn.com/kr/local-profile/%EC%BD%94%EC%A7%80%ED%95%98%EC%9A%B0%EC%8A%A4-%EA%B0%95%EB%82%A8%EC%97%AD%EC%A0%90-c2s93by5ygjy/ (당근, 코지하우스 강남역본점) | https://img.kr.gcp-karroter.net/local_business_ugc/local_business_ugc/undefined/52286764/1775375630904/SU1HXzQ4NDcuanBlZw==.jpeg |
+
+참고(2차)
+1. ref_kimchimari.jpg는 그대로 둠(곰터먹촌 고객 사진, 출처 https://www.daangn.com/kr/local-profile/%EA%B3%B0%ED%84%B0%EB%A8%B9%EC%B4%8C-8ehbqx95qsy5/). 전문 촬영 김치말이국수 컷을 찾지 못함.
+2. bikkuri_hamburg.jpg는 공식 이미지라 그대로 둠.
+
+추가(퓨전일식·매장 사진 교체분)
+| 파일 | 내용 | 출처 페이지 | 이미지 URL |
+| --- | --- | --- | --- |
+| ref_teppan_curry.jpg | 요시노야 카레 전문점 "鉄板焼きチーズビーフカレー", 무쇠 철판 위 치즈·반숙 계란 돔과 비프 카레. 공식 보도 이미지 | https://gourmet.watch.impress.co.jp/docs/news/2160779.html (グルメWatch, 요시노야 보도자료) | https://asset.watch.impress.co.jp/img/grw/docs/2160/779/top_o.jpg |
+| ref_curry_rice.jpg | CoCo壱番屋 로스카츠 카레 공식 메뉴 컷(접시에 브랜드 로고 인쇄, 투명 배경 흰색 처리) | https://www.ichibanya.co.jp/menu/list.html?cid=1 (CoCo壱番屋 공식) | https://www.ichibanya.co.jp/sys/upload/save/18545270956a0bc0e21312c.png |
+| ref_soup_curry.jpg | 삿포로 수프카레 Suage 공식 메뉴 컷(치킨 꼬치·채소·계란, 그릇에 로고 인쇄, 투명 배경 흰색 처리) | https://suage.info/ (Suage 공식) | https://suage.info/wp/wp-content/themes/suage/assets/img/home/visual_slide1.png |
+| ref_karaage.jpg | 조이풀 시오 가라아게 정식, 접시 가득 가라아게 클로즈업. 공식 보도 이미지 | https://gourmet.watch.impress.co.jp/docs/news/2158123.html (グルメWatch, 조이풀 보도자료) | https://asset.watch.impress.co.jp/img/grw/docs/2158/123/03_o.jpg |
+| ref_detroit_store.jpg | 디트로이트 피자 전문점 Unc's Pizza(디트로이트) 실내 와이드 컷, 빨강·초록 레트로 톤, 사람 없음. 오픈 보도 사진 | https://whatnow.com/detroit/restaurants/a-new-detroit-style-pizzeria-from-the-dime-store-team-opens-in-capitol-park/ (What Now Detroit) | https://whatnow.com/wp-content/uploads/2026/08/Uncs-Pizza-2.jpg |
+| samsan_store.jpg | 삼산회관 천안신방점 실내 와이드 컷(블루 타일 바 테이블, 드럼 원형 테이블, 사람 없음). 매장 등록 사진 | https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%82%B0%ED%9A%8C%EA%B4%80-%EC%B2%9C%EC%95%88%EC%8B%A0%EB%B0%A9%EC%A0%90-ctyt2pdi5fwn/ (당근, 삼산회관 천안신방점) | https://img.kr.gcp-karroter.net/businessPlatform/bizPlatform/profile/center_biz_12805612/1734399640176/775be757c21b02332ddf6b17c722c9f1e4ee91497f9db093eca1b68a87f127aa.jpeg |
