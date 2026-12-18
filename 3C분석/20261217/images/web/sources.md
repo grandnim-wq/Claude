@@ -75,3 +75,17 @@
 | 파일 | 내용 | 출처 페이지 | 이미지 URL |
 | --- | --- | --- | --- |
 | ref_osam_kimchi.jpg | 오삼불고기(오징어, 돼지고기, 떡, 애호박) 무쇠 철판 컷, 콩나물·파채 위에 올림, 45도 촬영, 1000x667. 레시피 사이트 전문 촬영. 김치는 사진에 안 보임, 철판 나무 손잡이에 작은 각인(MOMMY'S POT) 있음. 수집 2026-12-17, 용도 창희옥 돼지오징어 김치볶음 참고 컷 | https://seonkyounglongest.com/osam-bulgogi/ (Seonkyoung Longest, Osam Bulgogi Recipe & Video) | https://seonkyounglongest.com/wp-content/uploads/2021/01/Osam-Bulgogi-16-mini.jpg |
+
+## 4차 추가 (2026-12-18, 방향 논의 자료)
+
+| 파일 | 내용 | 출처 페이지 | 이미지 URL |
+| --- | --- | --- | --- |
+| soul_store.jpg | Soul Origin 쇼핑센터 안 키오스크형 매장 전경. 노란 간판, 커피 머신, 유리 쇼케이스(파니니, 페이스트리)가 보임. 전문 촬영. 주문 중인 손님 뒷모습 3명, 매장 광고판에 모델 얼굴 작게 있음. 지점명은 페이지에 없음. 원본 5986x3991을 1600x1067로 줄임 | https://www.soulorigin.com.au/pages/franchising (Soul Origin 공식, 프랜차이즈 안내) | https://www.soulorigin.com.au/cdn/shop/files/DR_261001_RB_SoulOrigin_0002.jpg |
+| soul_showcase.jpg | Soul Origin 케이터링 전체 메뉴 컷. 샐러드 박스 5개, 샐러드 볼, 랩, 미니 버거, 과일, 커피를 위에서 촬영. 밝은 회색 배경, 전문 촬영. 매장 쇼케이스 사진이 아니라 메뉴 컷임. 냅킨에 리브랜딩 전 로고 있음(2023-01 게시). 원본 1920x1067을 1600x889로 줄임 | https://www.soulorigin.com.au/blogs/news/soul-origin-s-new-catering-has-launched (Soul Origin 공식 뉴스) | https://www.soulorigin.com.au/cdn/shop/articles/Soul_Origin_s_new_catering_has_launched.jpg |
+| soul_menu.jpg | Soul Origin 스위트 칠리 슈니첼 샐러드 한 접시와 슈니첼 바게트 근접 컷. 흰 배경에 햇빛 연출, 위에서 촬영. 공식 홍보 이미지(2025-09 Schnitty Fest). 원본 1000x916 그대로, 비율이 정사각에 가까움 | https://www.soulorigin.com.au/blogs/news/get-ready-schnitty-fest-2025-is-back-and-bolder (Soul Origin 공식 뉴스) | https://www.soulorigin.com.au/cdn/shop/articles/1000x916_V2.jpg |
+| ref_pho.jpg | 소고기 쌀국수 한 그릇을 위에서 촬영한 컷. 흰 그릇이 화면을 채움. 고수, 숙주, 라임, 홍고추, 자색 바질, 젓가락이 보임. 흰 대리석과 리넨 배경, 레시피 사이트 전문 촬영. 원본 1300x1718(세로)에서 그릇 부분을 1300x1000으로 잘라냄 | https://thewoksoflife.com/pho-vietnamese-noodle-soup/ (The Woks of Life, Pho 레시피) | https://thewoksoflife.com/wp-content/uploads/2023/07/pho-recipe-5.jpg |
+| ref_pho_table.jpg | 베트남 음식 한 상 컷. 가운데 소고기 쌀국수, 튀긴 스프링롤, 라이스페이퍼 롤, 새우 파파야 샐러드, 구운 고기 비빔 쌀국수(분), 공심채 볶음, 숙주·허브 접시. 원목 테이블, 밝은 조명, 전문 촬영. 젓가락 든 손 2개가 보이고 얼굴은 없음. 분짜(숯불 완자와 국물 소스)는 없음. 원본 2560x1828(webp)을 1600x1143 JPEG로 변환 | https://www.phocafe.co.uk/ (영국 베트남 음식 체인 Pho 공식 홈, 대표 이미지) | https://pho-media.sp.works/wp-content/uploads/2024/11/Pho_AUG_24_RAWs2469-Edit-scaled.jpeg.webp |
+
+참고(4차 추가)
+1. Soul Origin 쇼케이스에 샐러드가 진열된 컷은 공식 사이트에 2장 있으나 기준 미달로 저장하지 않음. https://www.soulorigin.com.au/cdn/shop/files/20250926_EATUP_SOULO_FPL_0001_V2.jpg 는 800x533이고 직원 7명 얼굴이 나옴. https://www.soulorigin.com.au/cdn/shop/articles/Australian_QSR_landscape_2.jpg 는 1024x683이나 배경이 어둡고 마스크 쓴 직원 얼굴이 가운데 있음.
+2. Westfield 테넌트 페이지는 접속이 거부돼(403) 확인하지 못함.
