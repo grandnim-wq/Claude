@@ -612,14 +612,14 @@ const QA = require("./qa_data.json");
     s.addShape(pres.shapes.RECTANGLE, { x, y: 2.4, w: colW, h: 0.5, fill: { color: GRAY }, line: { color: "D9D9D9" } });
     bigText(s, x + 0.05, 2.4, colW - 0.1, 0.5, c.a, 12, RED);
     // 근거와 사례
-    const ry = 2.98, rh = 0.74, tagW = 0.82;
+    const ry = 2.98, rh = 0.74, tagW = 0.7;
     s.addShape(pres.shapes.RECTANGLE, { x, y: ry, w: colW, h: rh * 3 + 0.08, fill: { color: WHITE }, line: { color: NAVY, width: 1 } });
     c.rows.forEach((r, k) => {
       const y = ry + 0.06 + k * rh;
       s.addShape(pres.shapes.RECTANGLE, { x: x + 0.07, y: y + 0.04, w: tagW, h: rh - 0.12, fill: { color: "D9E2F3" }, line: { color: "D9E2F3" } });
       bigText(s, x + 0.07, y + 0.04, tagW, rh - 0.12, r[0], 10.5, NAVY);
-      bigText(s, x + tagW + 0.13, y + 0.05, colW - tagW - 0.2, 0.3, r[1], 10.5, BLACK);
-      bigText(s, x + tagW + 0.13, y + 0.35, colW - tagW - 0.2, 0.32, r[2], 9.5, MID);
+      bigText(s, x + tagW + 0.1, y + 0.05, colW - tagW - 0.14, 0.3, r[1], 10, BLACK);
+      bigText(s, x + tagW + 0.1, y + 0.35, colW - tagW - 0.14, 0.32, r[2], 9, MID);
     });
     // 퓨처랩 적용
     const ay = 5.36;
@@ -628,6 +628,7 @@ const QA = require("./qa_data.json");
     s.addText(c.apply.map((t, k) => ({ text: t, options: { breakLine: k < c.apply.length - 1 } })),
       { x: x + 0.05, y: ay + 0.3, w: colW - 0.1, h: 0.68, fontFace: F, fontSize: 10, bold: true, color: BLACK, align: "center", valign: "middle", margin: 0, isTextBox: true });
   });
+  bigText(s, L, 6.34, CW, 0.16, QA.note, 7.5, MID);
   banner(s, QA.banner);
 }
 (async () => {
