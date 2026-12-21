@@ -1,4 +1,4 @@
-# 전체본 v2: 통합본 최종(본문) 뒤에 기존 전체본(23, 55쪽)의 상세 장을 부록으로 붙이고 최종본 기준으로 문구를 맞춘다.
+# 전체본 v2: 통합본 최종의 흐름 안에 기존 전체본(23, 55쪽)의 상세 장을 끼우고 최종본 기준으로 문구를 맞춘다.
 # 사용: python3 build_full2.py <통합본 최종 pptx> <기존 전체본 pptx> <출력 pptx> <대체 사진(카레라이스) jpg>
 import io, sys
 from PIL import Image
@@ -14,24 +14,31 @@ layout = [l for l in prs.slide_layouts if l.name == "CONTENT"][0]
 HEAD_TOP = 738168
 N0 = len(prs.slides)
 
-H = "부록 4. 신규 한식 브랜드 상세"
-Y = "부록 5. 신규 양식 브랜드 상세"
-O = "부록 6. 전면 리뉴얼 퓨전양식 상세"
-SEL = [
-    (4, "부록 1. 2027 경영계획과 퓨처랩"), (7, "부록 2. 사업 전개와 역할"), (12, "부록 3. 매장 유형"),
-    (13, H + " (장안옥)"), (14, H + " (장안옥)"), (15, H + " (장안옥)"), (16, H + " (장안옥)"), (52, H + " (요약표)"), (49, H + " (시장 조사)"),
-    (17, Y), (18, Y), (19, Y), (20, Y), (53, Y + " (요약표)"), (50, Y + " (시장 조사)"),
-    (21, O + " (오므토)"), (22, O + " (오므토)"), (23, O + " (오므토)"), (24, O + " (오므토)"), (54, O + " (요약표)"), (51, O + " (시장 조사)"),
-    (26, "부록 7. 전면 리뉴얼 패스트캐주얼 상세 (마르쉐 키친)"),
-    (27, "부록 8. 메가 프랜차이즈 상세"), (28, "부록 8. 메가 프랜차이즈 상세"),
-    (29, "부록 9. 검증 기준과 손익"), (30, "부록 9. 검증 기준과 손익"), (31, "부록 9. 검증 기준과 손익"), (32, "부록 9. 검증 기준과 손익"),
-    (33, "부록 9. 검증 기준과 손익"), (34, "부록 9. 검증 기준과 손익"), (55, "부록 9. 검증 기준과 손익"),
-    (35, "부록 10. 운영, 공급, 마케팅"), (36, "부록 10. 운영, 공급, 마케팅"), (37, "부록 10. 운영, 공급, 마케팅"),
-    (38, "부록 11. 성장 로드맵과 추진 방향"), (39, "부록 11. 성장 로드맵과 추진 방향"),
-    (42, "부록 12. 리스크 및 대응"), (44, "부록 13. 90일 실행 과제"),
-    (45, "부록 14. 3C 진단"), (46, "부록 15. 후보 브랜드"), (48, "부록 16. 브랜드 비교"),
+# 구성(2026-12-21 사용자 지시): 부록으로 붙이지 않고 통합본 최종의 흐름 안에 상세 장을 끼운다.
+# ("B", 제목 앞머리[, 새 제목]) = 통합본 최종의 장(앞머리가 같은 장 전부), ("O", 옛 전체본 쪽, 새 제목) = 끼우는 상세 장
+K, Y, O4 = "4-1. 신규 한식 브랜드", "4-2. 신규 양식 브랜드", "4-4. 전면 리뉴얼: 퓨전양식"
+ORDER = [
+    ("B", None), ("B", "1. "), ("O", 4, "1-1. 2027 경영계획과 퓨처랩"),
+    ("B", "2. "), ("B", "3. "), ("B", "4. "),
+    ("O", 45, "4. 5WAY 선정 이유 (3C 진단)"), ("O", 46, "4. 5WAY 선정 이유 (후보 브랜드)"),
+    ("B", "4-1. "), ("O", 14, K + " (매장)"), ("O", 15, K + " (메뉴와 가격)"), ("O", 16, K + " (메뉴 구성)"), ("O", 52, K + " (요약표)"), ("O", 49, K + " (시장 조사)"),
+    ("B", "4-2. "), ("O", 17, Y + " (가격 포지션)"), ("O", 18, Y + " (매장)"), ("O", 19, Y + " (메뉴와 가격)"), ("O", 20, Y + " (메뉴 구성)"), ("O", 53, Y + " (요약표)"), ("O", 50, Y + " (시장 조사)"),
+    ("B", "4-3. "), ("B", "4-4. "),
+    ("O", 21, O4 + " (가격 포지션)"), ("O", 22, O4 + " (매장)"), ("O", 23, O4 + " (메뉴와 가격)"), ("O", 24, O4 + " (메뉴 구성)"), ("O", 54, O4 + " (요약표)"), ("O", 51, O4 + " (시장 조사)"),
+    ("B", "4-5. "), ("O", 26, "4-5. 전면 리뉴얼: 패스트캐주얼 (전개 흐름과 역할)"),
+    ("B", "4-6. "), ("O", 27, "4-6. 메가 프랜차이즈 (SCF 사례)"), ("O", 28, "4-6. 메가 프랜차이즈 (본선과 시범 운영)"),
+    ("B", "4-7. "), ("B", "5. "), ("O", 48, "5. 5WAY 방향 비교와 우선순위 (브랜드 비교)"),
+    ("B", "6. "), ("O", 44, "6. 2027년 일정 (90일 실행 과제)"), ("O", 38, "6. 2027년 일정 (성장 로드맵)"), ("O", 39, "6. 2027년 일정 (본부 시스템 구축)"), ("O", 12, "6. 2027년 일정 (매장 유형)"),
+    ("O", 29, "7. 검증 기준과 손익"), ("O", 30, "7. 검증 기준과 손익"), ("O", 31, "7. 검증 기준과 손익"), ("O", 32, "7. 검증 기준과 손익"), ("O", 33, "7. 검증 기준과 손익"), ("O", 34, "7. 검증 기준과 손익"),
+    ("O", 35, "8. 운영, 공급, 마케팅"), ("O", 36, "8. 운영, 공급, 마케팅"), ("O", 37, "8. 운영, 공급, 마케팅"),
+    ("B", "7. ", "9. "), ("O", 7, "9. 조직도 및 업무분장 (조직별 역할 분담)"),
+    ("O", 42, "10. 리스크 및 대응"), ("O", 55, "10. 리스크 및 대응 (검증 지표와 브랜드 리스크)"),
+    ("B", "8. ", "11. "),
 ]
-S = {}  # 기존 쪽 번호 → 새 슬라이드
+SEL = [(o[1], o[2]) for o in ORDER if o[0] == "O"]
+BASE = list(prs.slides)
+BASE_IDS = list(prs.slides._sldIdLst)
+S = {}  # 옛 전체본 쪽 번호 → 새 슬라이드
 for n, title in SEL:
     s = copy_slide(prs, old.slides[n - 1], layout)
     S[n] = s
@@ -87,10 +94,6 @@ for n in S:
 R(12, "A: 대학가·번화가 1호점", "A: 백화점 식당가 1호점")
 R(12, "B: 카레, 함박 1인 단품", "B: 카레 1인 단품")
 
-R(13, "자문밖을 나서면 만나는 김치찌개 집, 장안옥", "자문밖을 나가면 만나는 김치찌개 집, 장안옥")
-R(13, "2027년 3~4월", "2027년 4월")
-R(13, "찌개 1만원~", "찌개 11,000원~")
-R(13, "로드샵으로 3~4월 오픈", "로드샵으로 4월 오픈")
 R(14, "30~40평대", "30평대", count=2)
 R(15, "찌개 1만원, 구이 2인 3만원부터로", "찌개 11,000원, 구이 2인 29,000원부터로")
 R(15, "1월 시제품, 2월 계약, 3~4월 오픈으로", "1월 시제품, 2월 계약, 4월 오픈으로")
@@ -289,5 +292,61 @@ for n in (23, 24):
     new = S[n].shapes.add_picture(buf, l, t, w, h)
     p._element.addprevious(new._element); p._element.getparent().remove(p._element)
 
+# ---------- 5) 사진: 사용자가 1차 보고(통합본 최종)에 넣은 사진으로 교체 ----------
+import hashlib
+USER = {}
+for bs in BASE:
+    for sh in bs.shapes:
+        if sh.shape_type == 13:
+            USER[hashlib.md5(sh.image.blob).hexdigest()[:8]] = sh.image.blob
+
+
+def swap_pic(n, old_hash, new_hash):
+    k = 0
+    for p in [sh for sh in S[n].shapes if sh.shape_type == 13]:
+        if hashlib.md5(p.image.blob).hexdigest()[:8] != old_hash:
+            continue
+        l, t, w, h = p.left, p.top, p.width, p.height
+        im = Image.open(io.BytesIO(USER[new_hash])).convert("RGB"); iw, ih = im.size; ar = w / h
+        if iw / ih > ar:
+            nw = int(ih * ar); im = im.crop(((iw - nw) // 2, 0, (iw - nw) // 2 + nw, ih))
+        else:
+            nh = int(iw / ar); im = im.crop((0, (ih - nh) // 2, iw, (ih - nh) // 2 + nh))
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=92); buf.seek(0)
+        new = S[n].shapes.add_picture(buf, l, t, w, h)
+        p._element.addprevious(new._element); p._element.getparent().remove(p._element); k += 1
+    assert k == 1, (n, old_hash, k)
+
+
+HANSIK, YANG_STEAK, YANG_TABLE = "0d69eca8", "2035ca68", "2afbf472"  # 3쪽 한식, 3쪽 양식, 7쪽 양식 사진
+for n in (14, 15, 16):
+    swap_pic(n, "6a41ca06", HANSIK)
+swap_pic(17, "718bfe3f", YANG_STEAK)
+swap_pic(18, "48a59c9d", YANG_TABLE)
+
+# ---------- 6) 순서: 통합본 최종의 흐름 안에 끼우고, 뒤쪽 장 번호를 다시 매김 ----------
+def btitle(s):
+    ts = title_shape(s)
+    return ts.text_frame.text if ts is not None else None
+
+lst = prs.slides._sldIdLst
+all_ids = list(lst)
+id_of = {id(sl): e for sl, e in zip(list(prs.slides), all_ids)}
+new_order = []; used = set()
+for o in ORDER:
+    if o[0] == "O":
+        new_order.append(id_of[id(S[o[1]])]); continue
+    for bs in BASE:
+        t = btitle(bs)
+        hit = (t is None) if o[1] is None else (t is not None and t.startswith(o[1]))
+        if hit and id(bs) not in used:
+            used.add(id(bs)); new_order.append(id_of[id(bs)])
+            if len(o) > 2:
+                assert _replace_in_par(title_shape(bs).text_frame.paragraphs[0], o[1], o[2]), t
+assert len(used) == len(BASE), (len(used), len(BASE))
+assert len(new_order) == len(all_ids)
+for e in all_ids: lst.remove(e)
+for e in new_order: lst.append(e)
+
 prs.save(out_p)
-print("saved", len(prs.slides), "본문", N0, "부록", len(SEL))
+print("saved", len(prs.slides), "통합본", N0, "끼운 상세", len(SEL))
