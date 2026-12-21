@@ -190,6 +190,19 @@ R = [
   '원물 하나만 바꾼 음료는 2년 만에 3분의 1 이하로 줄어듦', '원문확인', '05_디저트음료.md'),
 ]
 
+def load_extra():
+    rows = []
+    for f in sorted((HERE / '조사').glob('0[67]_*.md')):
+        body = f.read_text(encoding='utf-8').split('## 리스트 행', 1)[1]
+        for line in body.splitlines():
+            parts = [s.strip() for s in line.split(' | ')]
+            if len(parts) == 17:
+                parts[2] = parts[2] + '(추가 발굴)'
+                rows.append(tuple(parts))
+    return rows
+
+
+R = R + load_extra()
 STAGES = ['도입기', '성장기', '성숙기', '쇠퇴기']
 FILL = {'도입기': 'DDEBF7', '성장기': 'E2EFDA', '성숙기': 'FFF2CC', '쇠퇴기': 'FCE4D6'}
 NAVY = '1F3864'
@@ -223,7 +236,7 @@ def build_xlsx(path):
     # 1. 요약
     ws = wb.active
     ws.title = '요약'
-    ws['A1'] = '최근 3년 F&B 업스케일 브랜드 라이프사이클 조사 (2026-12-21)'
+    ws['A1'] = f'최근 3년 F&B 업스케일 브랜드 라이프사이클 조사 {len(R)}개 (2026-12-21)'
     ws['A1'].font = font(size=14)
     lines = [
         '연 40개 넘게 출점한 업스케일 브랜드는 정점 다음 해에 해지가 신규를 넘었으므로, 출점 속도 상한을 먼저 정해야 함',
@@ -237,7 +250,7 @@ def build_xlsx(path):
     for i, t in enumerate(lines, 4):
         ws.cell(row=i, column=1, value=f'{i - 3}. {t}').font = font(bold=(i == 4))
     r = 10
-    ws.cell(row=r, column=1, value='단계별 분포 (브랜드 41개, 참고·비교군 포함)').font = font(size=11)
+    ws.cell(row=r, column=1, value=f'단계별 분포 (브랜드 {len(R)}개, 참고·비교군 포함)').font = font(size=11)
     header(ws, r + 1, ['카테고리'] + STAGES + ['계'])
     cats = list(OrderedDict.fromkeys(x[0] for x in R))
     row = r + 2
@@ -331,8 +344,21 @@ def md_table():
     return '\n'.join(out)
 
 
+def md_dist():
+    cats = list(OrderedDict.fromkeys(x[0] for x in R))
+    out = ['| 카테고리 | 도입기 | 성장기 | 성숙기 | 쇠퇴기 |', '| --- | --- | --- | --- | --- |']
+    for cat in cats:
+        cells = []
+        for st in STAGES:
+            cells.append(', '.join(x[1] + ('*' if '추가 발굴' in x[2] else '') for x in R if x[0] == cat and stage_key(x[10]) == st))
+        out.append(f'| **{cat}** | ' + ' | '.join(cells) + ' |')
+    out.append('| **계** | ' + ' | '.join(f'**{sum(1 for x in R if stage_key(x[10]) == st)}개**' for st in STAGES) + ' |')
+    return '\n'.join(out)
+
+
 if __name__ == '__main__':
     build_xlsx(HERE / '업스케일링_브랜드_라이프사이클.xlsx')
     (HERE / '_list_table.md').write_text(md_table(), encoding='utf-8')
+    (HERE / '_dist_table.md').write_text(md_dist(), encoding='utf-8')
     from collections import Counter
     print(len(R), Counter(stage_key(x[10]) for x in R))
