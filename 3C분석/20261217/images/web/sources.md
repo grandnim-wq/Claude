@@ -89,3 +89,9 @@
 참고(4차 추가)
 1. Soul Origin 쇼케이스에 샐러드가 진열된 컷은 공식 사이트에 2장 있으나 기준 미달로 저장하지 않음. https://www.soulorigin.com.au/cdn/shop/files/20250926_EATUP_SOULO_FPL_0001_V2.jpg 는 800x533이고 직원 7명 얼굴이 나옴. https://www.soulorigin.com.au/cdn/shop/articles/Australian_QSR_landscape_2.jpg 는 1024x683이나 배경이 어둡고 마스크 쓴 직원 얼굴이 가운데 있음.
 2. Westfield 테넌트 페이지는 접속이 거부돼(403) 확인하지 못함.
+
+## 5차 추가 (2026-12-21, Yo-Chi 접목 1차 장)
+
+| 파일 | 출처 URL | 출처 이름 | 내용 |
+| --- | --- | --- | --- |
+| yochi_cup.jpg | https://yochi.com.au/wp-content/uploads/2022/04/slide-2.jpg | Yo-Chi 공식 홈페이지 | 토핑을 올린 요거트 아이스크림 컵 (공식 사진, 1017x700) |
