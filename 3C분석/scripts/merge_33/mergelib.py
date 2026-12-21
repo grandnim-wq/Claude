@@ -30,7 +30,11 @@ def _copy_chart(pkg, src_chart):
 
 
 def copy_slide(prs, src, layout):
-    ns = prs.slides.add_slide(layout)
+    return fill_slide(prs, prs.slides.add_slide(layout), src)
+
+
+def fill_slide(prs, ns, src):
+    """ns 장의 도형을 모두 지우고 src 장의 도형으로 채운다(이미 있는 장을 바꿔 끼울 때도 씀)."""
     tree = ns.shapes._spTree
     for ch in list(tree)[2:]:
         tree.remove(ch)
