@@ -64,16 +64,27 @@ tr.k td{background:light-dark(#fdeeee,#3a1f24)}
 .stg .gate b{color:var(--red)}
 .src p{font-size:13.5px;font-weight:700;margin:6px 0;line-height:1.7;overflow-wrap:anywhere}
 .src a{color:var(--ink)}
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px}
+.br .r{display:grid;grid-template-columns:9em minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin:8px 0;font-weight:700;font-size:14px}
+.br .b{height:20px;border-radius:0 4px 4px 0;background:var(--neu)}
+.br .r.k .b{background:var(--red)}
+.br .n{text-align:right;font-variant-numeric:tabular-nums}
+.menu3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+@media(max-width:640px){.menu3{grid-template-columns:minmax(0,1fr)}}
+.m3{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;background:var(--bg);font-weight:700;font-size:14.5px}
+.m3 .c{font-size:12.5px;color:var(--sub)}
+.m3 h4{margin:2px 0 6px;font-size:17px;font-weight:900}
+.m3.k{border:2px solid var(--red)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}.dn{grid-template-columns:6.8em minmax(0,1fr) 3.8em}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <header class="band top"><div class="wrap">
-<h1>디트로이트 피자로 패밀리레스토랑, 될까</h1>
+<h1>디트로이트 피자 넣은 패밀리레스토랑, 될까</h1>
 <p class="meta">퓨처랩 4-2 신규 양식 브랜드 검토 / 국내 양식 가맹 BM 비교 · 피자 중심 BM · 접목안 논의 / 2026년 12월 / 근거 등급 [원문] [보도] [요약] [추정] [사용자 확인]</p>
 <div class="hero">
  <div class="cbox">
   <p class="q">판단</p>
-  <p class="v">조건부 가능해요. <em>간판은 '미국식 분식집', 디트로이트는 테이블마다 한 판 올라가는 시그니처로.</em></p>
+  <p class="v">조건부 가능해요. <em>카테고리는 중저가 패밀리레스토랑, 메뉴는 파스타 · 디트로이트 피자 · 스테이크 3축.</em></p>
   <p>지금 크는 양식 모델은 코지하우스 하나예요(점당 연 12.35억, 본사 매출 406억). 같은 '대형 가성비' 칸에 들어가되, 코지하우스가 스테이크로 손님을 부를 때 우리는 소고기가 아닌 피자로 부르는 구조예요.</p>
   <p>가장 큰 숙제는 목표 매출이에요. 30~40평 월 1.2억은 면적당으로 코지하우스의 약 3배라, <span style="color:#c8282d">포장 35~40%와 피자 초벌 공정</span>을 처음부터 넣어야 맞아요. <span class="g">[원문+추정]</span></p>
  </div>
@@ -111,12 +122,48 @@ tr.k td{background:light-dark(#fdeeee,#3a1f24)}
 </div></section>
 
 <section class="band alt"><div class="wrap">
-<h2><span class="n">2</span>피자 중심 BM: 홀 피자는 크게 벌지만, 조건이 까다로움</h2>
+<h2><span class="n">2</span>코지하우스는 어디에 있나: 외곽 차량형에 가까운 '로드 대형점'</h2>
+<p class="hl">반은 맞아요. 82곳 중 서울은 5곳뿐이고 62%가 비수도권이에요. 93%가 쇼핑몰·백화점 밖 로드 매장이고, 18%는 읍·면에 있어요. 정리하면 애슐리·아웃백이 들어가지 않은 신도시와 지방 거점의 대형 로드 매장이에요. 경쟁이 약하고 평당 임대료가 낮은 곳에서 90평을 쓰는 구조예요. <span class="g">[카카오맵 실측 2026.12, 해석은 추정]</span></p>
+<div class="loc">
+ <div><h3>지역 분포 (82곳)</h3><div class="br" id="reg"></div></div>
+ <div><h3>입지 유형 (주소 기준 분류)</h3><div class="br" id="typ"></div>
+ <p class="g">로드 매장은 몰·백화점·복합시설 밖 주소로 82곳 중 76곳(93%). 이와 별도로 읍·면 소재 15곳, '1동·A동' 단독 건물 표기 8곳(겹침 있음). 매장별 주차 가능 여부는 확인하지 못했어요.</p></div>
+</div>
+<h3>코지하우스의 경쟁력 네 가지</h3>
+<ul class="s">
+ <li><b>입지:</b> 애슐리퀸즈(쇼핑몰·마트 안), 아웃백(백화점·몰 리로케이션)과 겹치지 않는 신도시·지방 거점. 공정위 공개서 기준 2025년 말 64개 중 서울 1개 <span class="g">[원문+보도]</span></li>
+ <li><b>면적:</b> 약 90평 대형 매장으로 가족·단체 수용. 평당 월매출 115만원으로 면적 효율 기준선 위 <span class="g">[원문+추정]</span></li>
+ <li><b>가격:</b> 10달러 스테이크 13,900원과 매월 10일 7,000원. '외식비 부담 없는 패밀리레스토랑'이라는 인식 <span class="g">[요약]</span></li>
+ <li><b>메뉴:</b> 파스타·피자·스테이크·리조또를 넓게 깔아 가족 구성원마다 고를 것이 있음 <span class="g">[요약]</span></li>
+</ul>
+
+<h3>퓨처랩 구성은 코지하우스의 3축을 그대로 받되, 피자와 스테이크를 바꿈</h3>
+<div class="menu3">
+ <div class="m3"><span class="c">파스타</span><h4>미국식 파스타</h4>리가토니, 페투치니. 코지하우스와 같은 축</div>
+ <div class="m3 k"><span class="c">피자 → 시그니처</span><h4>디트로이트 피자</h4>코지하우스 사각 피자(8,900~9,900원) 자리. 치즈 엣지와 팬째 서빙으로 차별</div>
+ <div class="m3"><span class="c">스테이크 → 비소고기 비중 확대</span><h4>함박 · 목살 스테이크</h4>빗쿠리동키 함박, 서가앤쿡 목살. 소고기 스테이크 원가 압박을 피함</div>
+</div>
+<p class="g">[사용자 확인] 메뉴 3축 구성. 원가 판단은 [추정].</p>
+
+<h3>입지에서 생기는 논의 거리</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>구분</th><th>코지하우스</th><th>퓨처랩 신규 양식 (현재 안)</th><th>논의할 것</th></tr></thead>
+<tbody>
+<tr><td>1호점 입지</td><td>신도시·지방 거점 1층 로드</td><td>로드샵 30~40평 [입지 미정]</td><td>도심 랜드마크형으로 갈지, 외곽 로드 대형형으로 갈지</td></tr>
+<tr><td>면적</td><td>약 90평</td><td>30~40평</td><td>30~40평이면 가족·단체 수용이 작아 회전과 포장으로 매출을 채워야 함</td></tr>
+<tr><td>확장 채널</td><td>가맹 로드 매장</td><td>백화점 · 컨세션 → 로드샵 · 가맹</td><td>백화점·몰은 애슐리·아웃백과 같은 무대. 로드 가맹은 코지하우스와 같은 무대</td></tr>
+<tr><td>집객</td><td>가격 미끼 + 차량 접근</td><td>디트로이트 시그니처 + 바이럴</td><td>도심은 바이럴, 외곽은 접근성과 가격이 집객 동력</td></tr>
+</tbody></table></div>
+<p class="g" style="margin-top:8px">권고 [추정]: 1호점은 시그니처와 바이럴을 검증하는 도심 직영 랜드마크로 두고, 확장 포맷은 둘로 나눠 설계해요. 백화점·컨세션용 축소 포맷(아모제 강점)과, 가맹용 외곽 로드 대형 포맷(코지하우스와 같은 무대)이에요. 둘의 평수, 메뉴 수, 객단가를 따로 잡아야 해요.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2><span class="n">3</span>피자 중심 BM: 홀 피자는 크게 벌지만, 조건이 까다로움</h2>
 <p class="hl">이재모피자는 피자 한 가지로 기억되는 홀 레스토랑이 한국에서도 연 461억을 낼 수 있다는 증거예요. 다만 관광 수요, 전 직영, 매출의 2.3%뿐인 임차료 위에 선 숫자라 30~40평 임차 매장에 그대로 옮길 수는 없어요.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>브랜드</th><th>포맷</th><th>규모·실적</th><th>가져올 것</th><th>근거</th></tr></thead>
 <tbody id="pz"></tbody></table></div>
-<p class="g" style="margin-top:8px">피자먹다 가맹점 수는 자료마다 연도 표기가 1년씩 엇갈려요(공시연도와 사업연도 차이로 보임). 피자먹다가 디트로이트 스타일인지는 자료로 확인되지 않아 '사각 1인 피자'로 분류했어요.</p>
+<p class="g" style="margin-top:8px">피자먹다 가맹점 수는 자료마다 연도 표기가 1년씩 엇갈려요(공시연도와 사업연도 차이로 보임). 피자먹다는 디트로이트가 아닌 일반 사각 1인 피자예요 [사용자 확인].</p>
 
 <h3>디트로이트 피자의 운영 조건</h3>
 <div class="two">
@@ -133,13 +180,13 @@ tr.k td{background:light-dark(#fdeeee,#3a1f24)}
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2><span class="n">3</span>접목 논의: 네 가지 쟁점과 판단</h2>
+<section class="band alt"><div class="wrap">
+<h2><span class="n">4</span>접목 논의: 네 가지 쟁점과 판단</h2>
 <p class="hl">디트로이트 피자는 패밀리레스토랑의 시그니처가 될 수 있어요. 다만 빠르게 나가는 단품이 아니라 여럿이 나눠 먹는 주인공 접시로 설계해야 하고, 이름보다 메뉴로 수요를 증명해야 해요.</p>
 <div class="iss">
  <div class="is"><span class="j r">조정 필요</span><h4>1. 트렌드와 포지션이 반대로 움직임</h4>
   <p>'디트로이트 피자' 검색은 2023년 2월 정점 이후 3년째 하락, 전문점은 문을 닫았어요. 반면 중저가 패밀리레스토랑은 성장기예요.</p>
-  <p><b>판단:</b> 브랜드명에 '디트로이트'를 걸지 않아요. 퓨처랩 자료의 '미국식 분식집' 콘셉트가 맞고, 디트로이트는 그 안의 대표 메뉴예요. 국내 패밀리레스토랑 중 디트로이트를 주력으로 내세운 곳은 없어서 메뉴로서의 자리는 비어 있어요 <span class="g">[추정]</span></p></div>
+  <p><b>판단:</b> 카테고리는 중저가 패밀리레스토랑이고, 디트로이트는 코지하우스의 피자 자리에 들어가는 대표 메뉴예요 <span class="g">[사용자 확인]</span>. 브랜드명에 '디트로이트'를 걸지 않아요. 국내 패밀리레스토랑 중 디트로이트를 주력으로 내세운 곳은 없어서 메뉴로서의 자리는 비어 있어요 <span class="g">[추정]</span></p></div>
  <div class="is"><span class="j p">유리</span><h4>2. 원가 축이 코지하우스와 다름</h4>
   <p>앞선 4개국 분석의 결론은 "미끼상품을 소고기에 두지 말 것"이었어요. 피자는 소고기 원가 압박에서 벗어난 축이에요.</p>
   <p><b>판단:</b> 피자를 테이블 공유 마진 상품(원가율 목표 28~32%)으로, 함박을 1인 가치 상품으로 둬요. 목살·함박 13,900원이 다시 미끼가 되지 않게, 미끼는 '피자 반판'처럼 원가가 낮은 쪽에 둬요 <span class="g">[추정]</span></p></div>
@@ -153,7 +200,7 @@ tr.k td{background:light-dark(#fdeeee,#3a1f24)}
 
 <h3>세 가지 안 비교</h3>
 <div class="scroll"><table class="stack">
-<thead><tr><th>기준</th><th>A. 디트로이트 간판형</th><th>B. 미국식 분식집 + 디트로이트 시그니처 (권고)</th><th>C. 스테이크 주력 + 피자 보조</th></tr></thead>
+<thead><tr><th>기준</th><th>A. 디트로이트 간판형</th><th>B. 중저가 패밀리 + 디트로이트 시그니처 (퓨처랩 안, 권고)</th><th>C. 스테이크 주력 + 피자 보조</th></tr></thead>
 <tbody>
 <tr><td>트렌드</td><td>이름이 쇠퇴기라 집객 동력이 약함</td><td>포맷(중저가 패밀리)은 성장기, 메뉴로 차별화</td><td>성장기 포맷이지만 코지하우스와 정면 경쟁</td></tr>
 <tr><td>원가</td><td>피자 중심, 유리</td><td>피자 공유 + 함박 1인, 균형</td><td>소고기 원가 노출, 불리</td></tr>
@@ -174,8 +221,8 @@ tr.k td{background:light-dark(#fdeeee,#3a1f24)}
 <p class="g" style="margin-top:6px">위로는 배달 피자 L 정가 3만원대(할인 후 2.1만~2.8만원), 아래로는 피자몰 13인치 9,900~12,900원이 굳어 있어요 [보도]. 손님이 할 말: "배달 피자 한 판 값에 넷이 앉아서 먹었어."</p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
-<h2><span class="n">4</span>확장 경로: 단계마다 피자 공정을 줄여 나감</h2>
+<section class="band"><div class="wrap">
+<h2><span class="n">5</span>확장 경로: 단계마다 피자 공정을 줄여 나감</h2>
 <p class="hl">직영에서 컨세션·백화점, 가맹으로 갈수록 매장 조리는 줄어야 해요. 디트로이트의 팬 발효와 초벌을 OEM 냉동 초벌 도우로 옮길 수 있는지가 가맹 단계의 관문이에요.</p>
 <div class="stages">
  <div class="stg"><span class="k">0단계</span><h4>시그니처 확정</h4><p>디트로이트 2~3종, 함박 소스, 파스타 2종. 코지하우스 사각 피자와 다르게 기억될 장면(치즈 엣지, 팬째 서빙) 확정</p><div class="gate"><b>통과 조건</b> 초벌 후 엣지 품질 유지, OEM 초벌 도우 시제품</div></div>
@@ -194,15 +241,15 @@ tr.k td{background:light-dark(#fdeeee,#3a1f24)}
 </ul>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2><span class="n">5</span>확인하지 못한 것과 출처</h2>
+<section class="band alt"><div class="wrap">
+<h2><span class="n">6</span>확인하지 못한 것과 출처</h2>
 <ul class="s">
  <li>브랜드별 차액가맹금, 로열티, 광고분담금 (공정위 상세 공개서 열람 실패, 집계 포털 회원 전용)</li>
  <li>코지하우스 본사 매출 406억의 구성 (물류, 직영, 공사, 다른 브랜드 포함 여부)</li>
  <li>코지하우스·미태리의 피자 매출 비중, 국내 메뉴별 원가율, 브릭치즈 수입 단가</li>
  <li>피자덕후 압구정 당시 매출 중 피자 비중, 방송 이후 매출 추이 (사업부 자료로 채울 값)</li>
  <li>라라코스트·37.5의 2025 실적, 각 브랜드 좌석 수와 본사 반조리 공급 범위</li>
- <li>피자먹다가 디트로이트 스타일인지 여부</li>
+ <li>코지하우스 매장별 주차 대수와 차량 방문 비중</li>
 </ul>
 <div class="src">
 <p>정보공개서 집계: <a href="https://fchamall.com/franchise-info/%EC%BD%94%EC%A7%80%ED%95%98%EC%9A%B0%EC%8A%A4">프차몰 코지하우스</a> (2026.11.09 등록, 2025 실적) / <a href="https://pchasignal.kr/">프차시그널</a> (2021~2024 추이)</p>
@@ -237,5 +284,9 @@ const PZ=[
 ['피자먹다','10평 1인 사각 피자 가맹, 2,900~6,500원 (2023)','가맹점 월평균 매출 약 1,693만원, 개설 부담금 7,700만원','패밀리 포맷과는 다른 사업. 1인 사이즈 가격 앵커 참고','[요약/보도]'],
 ['Buddy\'s / Via 313 (미국)','디트로이트 풀서비스 + 바','Buddy\'s 22 → 19개 (미시간), Via 313 25개 · 매장 밖 매출 약 45%','디트로이트는 확장 엔진보다 단골 만드는 상품. 포장 설계 필수','[원문/보도]']];
 document.getElementById('pz').innerHTML=PZ.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="g">${esc(r[4])}</td></tr>`).join('');
+const RG=[['부산·경남·대구·경북·울산',43,1],['경기·인천',26,0],['서울',5,0],['충청·호남·강원·제주',8,0]];
+const TY=[['로드 매장 1층',59,1],['로드 매장 2층 등',17,0],['몰·백화점·복합시설',6,0]];
+const bars=(id,A)=>{const m=Math.max(...A.map(x=>x[1]));document.getElementById(id).innerHTML=A.map(([n,v,k])=>`<div class="r${k?' k':''}"><span>${esc(n)}</span><div class="b" style="width:${v/m*100}%"></div><span class="n">${v}</span></div>`).join('')};
+bars('reg',RG);bars('typ',TY);
 }
 </script>
