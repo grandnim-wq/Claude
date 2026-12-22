@@ -1,5 +1,5 @@
 # 장안옥 장(차별화와 성공 근거, 성공 근거 도표)을 통합본 최종의 '4-1. 신규 한식 브랜드' 뒤에 순서대로 끼운다(이미 있으면 바꿔 끼움).
-# 사용: python3 insert_janganok.py <통합본 최종 pptx> <새 장 pptx> <출력 pptx>
+# 사용: python3 insert_janganok.py <통합본 최종 pptx> <새 장 pptx> <출력 pptx> [앞 장 제목, 기본 '4-1. 신규 한식 브랜드']
 import sys
 from pptx import Presentation
 from pptx.util import Emu
@@ -7,7 +7,7 @@ from mergelib import copy_slide, title_shape, fill_slide
 base, add_p, out = sys.argv[1:4]
 prs = Presentation(base); add = Presentation(add_p)
 tt = lambda sl: title_shape(sl).text_frame.text if title_shape(sl) is not None else ""
-after = "4-1. 신규 한식 브랜드"
+after = sys.argv[4] if len(sys.argv) > 4 else "4-1. 신규 한식 브랜드"
 lst = prs.slides._sldIdLst
 for src in add.slides:
     T = tt(src)
