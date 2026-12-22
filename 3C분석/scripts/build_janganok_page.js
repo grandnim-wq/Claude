@@ -218,6 +218,50 @@ const D = require("./janganok_data.json");
   bigText(s, L, 6.31, CW, 0.17, D.note, 7.5, MID);
   banner(s, D.banner);
 }
+// ---------- 성공 근거 도표 (2026-12-22 사용자 지시: 인포그래픽 느낌의 도표로 성공을 확인하는 장) ----------
+{
+  const I = D.info, s = newSlide(I.title);
+  headline(s, I.headline);
+  const g = 0.12, kw = (CW - g * 2) / 3;
+  I.kpis.forEach((k, i) => {
+    const x = L + i * (kw + g);
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 1.74, w: kw, h: 0.98, fill: { color: i === 0 ? NAVY : GRAY }, line: { color: i === 0 ? NAVY : "BFBFBF", width: 0.75 } });
+    bigText(s, x, 1.77, kw, 0.24, k[0], 10, i === 0 ? WHITE : MID);
+    bigText(s, x, 1.99, kw, 0.46, k[1], 22, i === 0 ? "FFC000" : RED);
+    bigText(s, x, 2.44, kw, 0.24, k[2], 9, i === 0 ? WHITE : MID);
+  });
+  const cy = 2.84, ch = 2.2, lw = 5.0, rx = L + lw + 0.15, rw = CW - lw - 0.15;
+  s.addShape(pres.shapes.RECTANGLE, { x: L, y: cy, w: lw, h: ch, fill: { color: WHITE }, line: { color: NAVY, width: 1 } });
+  const c = I.chart;
+  bigText(s, L, cy + 0.04, lw, 0.28, c.title, 11, BLACK);
+  s.addChart(pres.charts.BAR, [{ name: c.title, labels: c.labels, values: c.values }], {
+    x: L + 0.05, y: cy + 0.3, w: lw - 0.15, h: ch - 0.34, barDir: "bar", chartColors: c.labels.map((l, i) => (c.hi.includes(i) ? RED : NAVY)), varyColors: true,
+    catAxisLabelFontFace: F, catAxisLabelFontSize: 9, catAxisLabelColor: BLACK, catAxisLabelFontBold: true, valAxisHidden: true,
+    valGridLine: { style: "none" }, showValue: true, dataLabelFontFace: F, dataLabelFontSize: 10, dataLabelFontBold: true,
+    dataLabelFormatCode: "#,##0", catAxisOrientation: "maxMin", showLegend: false, barGapWidthPct: 40,
+  });
+  s.addShape(pres.shapes.RECTANGLE, { x: rx, y: cy, w: rw, h: ch, fill: { color: WHITE }, line: { color: NAVY, width: 1 } });
+  bigText(s, rx, cy + 0.04, rw, 0.28, "월매출 1.2억원의 구성 (계산)", 11, BLACK);
+  I.flow.forEach((f, i) => {
+    const y = cy + 0.4 + i * 0.5;
+    s.addShape(pres.shapes.RECTANGLE, { x: rx + 0.12, y, w: 0.7, h: 0.4, fill: { color: "D9E2F3" }, line: { color: "D9E2F3" } });
+    bigText(s, rx + 0.12, y, 0.7, 0.4, f[0], 10.5, NAVY);
+    bigText(s, rx + 0.86, y, rw - 2.0, 0.4, f[1], 10.5, BLACK);
+    bigText(s, rx + rw - 1.12, y, 1.0, 0.4, f[2], 12, RED);
+  });
+  s.addShape(pres.shapes.RECTANGLE, { x: rx + 0.12, y: cy + 1.42, w: rw - 0.24, h: 0.42, fill: { color: NAVY }, line: { color: NAVY } });
+  bigText(s, rx + 0.12, cy + 1.42, rw - 0.24, 0.42, I.flowSum, 11.5, WHITE);
+  bigText(s, rx, cy + 1.88, rw, 0.26, I.flowSub, 9, MID);
+  const ty = 5.16, tw = CW / I.steps.length;
+  I.steps.forEach((st, i) => {
+    const x = L + i * tw, last = i === I.steps.length - 1, key = i === 1 || last;
+    s.addShape(pres.shapes.PENTAGON, { x, y: ty, w: tw - 0.04, h: 0.42, fill: { color: key ? RED : NAVY }, line: { color: key ? RED : NAVY } });
+    bigText(s, x, ty, tw - 0.24, 0.42, st[0], 12, WHITE);
+    bigText(s, x, ty + 0.46, tw - 0.1, 0.3, st[1], 10.5, key ? RED : BLACK);
+  });
+  bigText(s, L, 6.31, CW, 0.17, I.note, 7.5, MID);
+  banner(s, I.banner);
+}
 (async () => {
   await pres.writeFile({ fileName: OUT });
   if (THEME_JS) {
