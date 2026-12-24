@@ -54,7 +54,7 @@
 3. 이 운영 지침
 4. 첨부 문안 규칙(`.claude/agents/amoje-copywriter.md`, `.claude/skills/writing-craft/references/rules-ko.md`, `.claude/skills/writing-craft/SKILL.md`, `.claude/skills/writing-craft/scripts/lint_ko.py`, `.claude/skills/kim-copywriting/SKILL.md`)
 
-지침 사이 충돌의 처리(2026-12-24 판단, 사용자 확인 전):
+지침 사이 충돌의 처리(2026-12-24 판단, 1번은 같은 날 사용자 확인 '배너 유지'):
 1. 하단 배너: 14장은 "결정 사항이나 다음 행동이 있을 때만"이지만, 아모제 보고 PPT는 사용자 양식과 사용자가 고친 덱이 모든 장에 배너를 두므로 우선순위 2에 따라 배너를 유지한다. 새 양식의 덱은 14장을 따른다.
 2. 보고서 문체: 경영진 보고서(문서형)는 13장대로 존댓말 문단형, PPT는 개조식 명사형으로 쓴다. 위 '사용자 카피라이팅'의 개조식 명사형 규칙은 PPT와 개조식 문서에 적용한다.
 
