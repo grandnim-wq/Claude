@@ -219,14 +219,12 @@ function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
     s.addShape(RECT, { x, y: 1.7, w, h: 0.4, fill: { color: NAVY }, line: { color: NAVY } });
     s.addText([{ text: c.no + " ", options: { color: GOLD } }, { text: c.name, options: { color: WHITE } }],
       { x, y: 1.7, w, h: 0.4, fontFace: F, fontSize: 11.5, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true });
-    box(s, x, 2.13, w, 0.5, GRAY, "D9D9D9");
-    lines(s, x + 0.03, 2.13, w - 0.06, 0.5, [{ t: c.trendHead, s: 8.3, c: MID }, { t: c.trend, s: 9.3, c: RED }], 9, { after: 0 });
     c.brands.forEach((r, k) => {
-      const y = 2.69 + k * 0.66;
-      box(s, x, y, w, 0.6, WHITE, NAVY, 1);
-      lines(s, x + 0.04, y, w - 0.08, 0.6, [{ t: r[0], s: 10, c: NAVY }, { t: r[1], s: 8.5 }, { t: r[2], s: 8.2, c: MID }], 9, { after: 0 });
+      const y = 2.17 + k * 0.76;
+      box(s, x, y, w, 0.7, WHITE, NAVY, 1);
+      lines(s, x + 0.04, y, w - 0.08, 0.7, [{ t: r[0], s: 10.3, c: NAVY }, { t: r[1], s: 8.8 }, { t: r[2], s: 8.4, c: MID }], 9, { after: 1 });
     });
-    const by = 2.69 + c.brands.length * 0.66 + 0.02;
+    const by = 2.17 + c.brands.length * 0.76 + 0.02;
     headerBox(s, x, by, w, 0.26, "잘되는 이유", RED, 9.5);
     box(s, x, by + 0.26, w, 6.2 - by - 0.26, WHITE, RED, 1);
     lines(s, x + 0.04, by + 0.26, w - 0.08, 6.2 - by - 0.26, c.why, 9.2, { after: 1 });
@@ -291,7 +289,7 @@ function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
   const iw = 4.5;
   pic(s, "h_hall.jpg", L, 1.72, iw, 2.55);
   const sw = (iw - 0.1) / 3;
-  [["h_door.jpg", "돌문과 살창"], ["h_seat.jpg", "정자석 한 칸"], ["h_table.jpg", "점심 한 상"]].forEach((a, i) => pic(s, a[0], L + i * (sw + 0.05), 4.33, sw, 1.3, a[1]));
+  [["h_door.jpg", "돌문과 살창"], ["h_seat.jpg", "정자석 한 칸"], ["h_center.jpg", "센터 주방 닷지"]].forEach((a, i) => pic(s, a[0], L + i * (sw + 0.05), 4.33, sw, 1.3, a[1]));
   txt(s, L, 5.85, iw, 0.18, P.imgNote, 7.5, MID);
   const x2 = L + iw + 0.18, w2 = CW - iw - 0.18;
   box(s, x2, 1.72, w2, 1.0, "FFF2CC", RED, 1.5);
@@ -304,7 +302,7 @@ function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
   banner(s, P.banner);
 }
 
-// ---------- 7. 한식 예상 질문과 답 ----------
+// ---------- 7. 한식 메뉴, 콘셉트, 차별화 ----------
 {
   const P = D.hansikQA;
   const s = newSlide(P.title, P.notes);
@@ -313,7 +311,7 @@ function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
   P.cols.forEach((c, i) => {
     const x = L + i * (w + gap);
     s.addShape(RECT, { x, y: 1.7, w, h: 0.56, fill: { color: NAVY }, line: { color: NAVY } });
-    s.addText([{ text: "Q" + (i + 1) + ". ", options: { color: GOLD } }, { text: c.q, options: { color: WHITE } }],
+    s.addText([{ text: c.q, options: { color: WHITE } }],
       { x: x + 0.05, y: 1.7, w: w - 0.1, h: 0.56, fontFace: F, fontSize: 11.5, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true });
     box(s, x, 2.3, w, 0.5, GRAY, "D9D9D9");
     txt(s, x + 0.05, 2.3, w - 0.1, 0.5, c.a, 10.5, RED);
@@ -391,7 +389,7 @@ D.yangsikBrands.forEach((P) => {
     pic(s, "y_scene.jpg", L, 1.72, mw, ph, P.imgs.scene);
     [["y_table_s.jpg", P.imgs.table], ["y_pizza_s.jpg", P.imgs.pizza]].forEach((a, i) => pic(s, a[0], L + mw + 0.06, 1.72 + i * (sh + 0.22), sw, sh, a[1]));
   } else {
-    pic(s, "y_table.jpg", L, 1.72, iw, ph, P.imgs.table);
+    pic(s, "y_space.jpg", L, 1.72, iw, ph, P.imgs.space);
   }
   const x2 = L + iw + 0.18, w2 = CW - iw - 0.18;
   box(s, x2, 1.72, w2, 0.88, "FFF2CC", RED, 1.5);
@@ -409,13 +407,12 @@ D.yangsikBrands.forEach((P) => {
   const s = newSlide(P.title, P.notes);
   headline(s, P.headline);
   subhead(s, P.sub);
-  const gap = 0.3, w = (CW - gap * 2) / 3;
+  const n = P.steps.length, gap = 0.12, w = (CW - gap * (n - 1)) / n;
   P.steps.forEach((c, i) => {
-    const x = L + i * (w + gap), top = 2.34 - i * 0.14, h = 3.86 - top;
-    headerBox(s, x, top, w, 0.34, c.head, c.main ? RED : NAVY, 11.5);
-    box(s, x, top + 0.34, w, h - 0.34, c.main ? "FFF2CC" : WHITE, c.main ? RED : NAVY, 1.25);
-    lines(s, x + 0.06, top + 0.34, w - 0.12, h - 0.34, [{ t: c.price, s: 12.5, c: RED }].concat(c.menus.map((t) => ({ t, s: 9.6 }))).concat([{ t: c.role, s: 8.8, c: MID }]), 10, { after: 2 });
-    if (i < 2) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + w + 0.04, y: 2.95, w: gap - 0.08, h: 0.34, fill: { color: MID }, line: { color: MID } });
+    const x = L + i * (w + gap), top = 2.06, h = 3.86 - top;
+    headerBox(s, x, top, w, 0.32, c.head, NAVY, 11.5);
+    box(s, x, top + 0.32, w, h - 0.32, WHITE, NAVY, 1.25);
+    lines(s, x + 0.05, top + 0.32, w - 0.1, h - 0.32, [{ t: c.price, s: 11.5, c: RED }].concat(c.menus.map((t) => ({ t, s: 9.2 }))).concat([{ t: c.role, s: 8.8, c: BLUE }]), 10, { after: 2 });
   });
   // 아래 왼쪽: 메뉴별 노동강도와 1팩 제품화 (12-24 사용자 판단 기준), 오른쪽: 테이블 단가와 운영
   const y2 = 3.98, tw = 6.0, cw2 = CW - tw - 0.12;
