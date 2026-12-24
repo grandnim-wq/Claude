@@ -274,7 +274,7 @@ function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
       .concat(r.cells.map((c) => (typeof c === "string" ? { t: c, fill, s: 8.8 } : { t: SYM[c[0]] + " " + c[1], fill, s: 8.8, c: c[0] === 1 ? RED : BLACK })))
       .concat([{ t: r.total, fill, s: 10, c: r.pick === 1 ? RED : BLACK }]);
   }));
-  table(s, rows, L, 2.08, CW, [1.5, 1.12, 1.25, 1.2, 1.05, 1.2, 1.36, 1.05], { rowH: 0.66, headSize: 9.8, margin: [1, 3, 1, 3] });
+  table(s, rows, L, 2.08, CW, [1.45, 1.2, 1.25, 1.25, 1.5, 1.2, 0.93, 0.95], { rowH: 0.66, headSize: 9.8, margin: [1, 3, 1, 3] });
   const y2 = 5.46;
   headerBox(s, L, y2, 1.5, 0.74, P.refer.head, MID, 10);
   box(s, L + 1.5, y2, CW - 1.5, 0.74, WHITE, MID, 1);
