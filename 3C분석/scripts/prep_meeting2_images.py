@@ -33,7 +33,7 @@ for src, name in [
     fit(src, name, R)
 # 한식 제안 4종 카드 사진 (보도, 공공 관광 사진)
 for src, name in [
-    ("hansik_hot/kimchi_dodam_hyehwa_visitkorea.jpg", "k_kimchi.jpg"), ("hansik_hot/makguksu_gogiri_gg_3.jpg", "k_makguksu.jpg"),
+    ("hansik_hot/kimchi_dodam_hyehwa_visitkorea.jpg", "k_kimchi.jpg"), ("hansik_hot/namgyeong_gondre_makguksu_naverplace.jpg", "k_makguksu.jpg"),
     ("hansik_hot/sundae_cheongwaok_sundaeguk_esquire.png", "k_sundae.jpg"), ("hansik_hot/gamja_sindonggung_ppyeo_sutbulgui_sidae.jpg", "k_gamja.jpg"),
 ]:
     fit(src, name, 2.34 / 1.1)
