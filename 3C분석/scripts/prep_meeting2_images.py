@@ -42,7 +42,7 @@ fit(TABLE, "y_table_s.jpg", 1.44 / 1.04); fit(PIZZA, "y_pizza_s.jpg", 1.44 / 1.0
 fit(LAYOUT, "y_layout.jpg", 2.0 / 2.39, (50, 80, 930, 1132))   # 공간과 상권 장 배치 개념도(scripts/draw_yangsik_layout.py)
 # 한식 제안 4종 카드 사진 (보도, 공공 관광 사진)
 for src, name in [
-    ("hansik_hot/kimchi_dodam_hyehwa_visitkorea.jpg", "k_kimchi.jpg"), ("hansik_hot/makguksu_gogiri_gg_3.jpg", "k_makguksu.jpg"),
+    ("hansik_hot/kimchi_dodam_hyehwa_visitkorea.jpg", "k_kimchi.jpg"), ("hansik_hot/namgyeong_gondre_makguksu_naverplace.jpg", "k_makguksu.jpg"),
     ("hansik_hot/sundae_cheongwaok_sundaeguk_esquire.png", "k_sundae.jpg"), ("hansik_hot/gamja_sindonggung_ppyeo_sutbulgui_sidae.jpg", "k_gamja.jpg"),
 ]:
     fit(src, name, 2.34 / 1.1)
