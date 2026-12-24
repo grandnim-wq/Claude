@@ -102,7 +102,6 @@ function table(s, rows, x, y, w, colW, opt = {}) {
   s.addTable(body, { x, y, w, colW, rowH: opt.rowH, autoPage: false });
 }
 function note(s, text, y = 6.27, size = 7.5) { txt(s, L, y, CW, 0.2, text, size, MID); }
-const colorOf = (k) => ({ red: RED, blue: BLUE, navy: NAVY, mid: MID }[k] || BLACK);
 
 // 세로 3단 검토 카드: 머리(이름), 한 줄 판단, 태그 행, 아래 상자
 function reviewCol(s, x, w, c, idx) {
@@ -166,103 +165,174 @@ function reviewCol(s, x, w, c, idx) {
   banner(s, P.banner);
 }
 
-// ---------- 3. 한식 후보군 개요 ----------
+const path = require("path");
+const IMG = (f) => path.join(__dirname, "..", "20261224", "images", "deck", f);
+function pic(s, f, x, y, w, h, cap) {
+  s.addImage({ path: IMG(f), x, y, w, h });
+  s.addShape(RECT, { x, y, w, h, fill: { type: "none" }, line: { color: "7F7F7F", width: 0.5 } });
+  if (cap) txt(s, x, y + h + 0.01, w, 0.17, cap, 7.5, MID);
+}
+// 꼬리표 달린 두 줄 행
+function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
+  box(s, x, y, tagW, h, color === NAVY ? PALE : color, color === NAVY ? PALE : color);
+  txt(s, x, y, tagW, h, tag, 9.3, color === NAVY ? NAVY : WHITE);
+  box(s, x + tagW, y, w - tagW, h, WHITE, color, 1);
+  lines(s, x + tagW + 0.04, y, w - tagW - 0.08, h, b ? [{ t: a, s: 9.6 }, { t: b, s: 8.4, c: MID }] : [{ t: a, s: 9.6 }], 10, { after: 0 });
+}
+
+// ---------- 3. 한식 선정 기준: 익숙한 카테고리 × 특이한 방식 ----------
 {
-  const P = D.hansikOverview;
+  const P = D.hansikFrame;
   const s = newSlide(P.title, P.notes);
   headline(s, P.headline);
-  subhead(s, P.sub1);
-  const gap = 0.12, w = (CW - gap * 2) / 3, h = 1.48;
-  D.candidates.forEach((c, i) => {
-    const x = L + (i % 3) * (w + gap), y = 2.08 + Math.floor(i / 3) * (h + 0.1);
-    s.addShape(RECT, { x, y, w, h: 0.36, fill: { color: NAVY }, line: { color: NAVY } });
-    s.addText([{ text: c.no + " ", options: { color: GOLD } }, { text: c.name, options: { color: WHITE } }],
-      { x, y, w, h: 0.36, fontFace: F, fontSize: 11.5, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true });
-    box(s, x, y + 0.36, w, h - 0.36, WHITE, NAVY, 1);
-    lines(s, x + 0.06, y + 0.38, w - 0.12, h - 0.4, [
-      { t: c.concept, s: 10.5, c: RED },
-      { t: "참고 : " + c.ref, s: 9.3 },
-      { t: c.menu, s: 9.3, c: MID },
-    ], 10, { after: 4 });
+  const mw = 5.5, mx = L + 0.45, my = 2.1, cw = (mw - 0.45 - 0.08) / 2, ch = 1.72;
+  subhead(s, P.sub1, L, 1.7, mw);
+  // 축 이름
+  txt(s, mx, my + ch * 2 + 0.12, cw, 0.22, P.axisX[0], 9.5, MID);
+  txt(s, mx + cw + 0.08, my + ch * 2 + 0.12, cw, 0.22, P.axisX[1], 9.5, RED);
+  s.addText(P.axisY[0], { x: L, y: my, w: 0.4, h: ch, fontFace: F, fontSize: 9.5, bold: true, color: RED, align: "center", valign: "middle", margin: 0, isTextBox: true, vert: "eaVert" });
+  s.addText(P.axisY[1], { x: L, y: my + ch + 0.08, w: 0.4, h: ch, fontFace: F, fontSize: 9.5, bold: true, color: MID, align: "center", valign: "middle", margin: 0, isTextBox: true, vert: "eaVert" });
+  P.cells.forEach((c, i) => {
+    const x = mx + (i % 2) * (cw + 0.08), y = my + Math.floor(i / 2) * (ch + 0.08);
+    box(s, x, y, cw, ch, c.target ? "FFF2CC" : (c.dim ? GRAY : WHITE), c.target ? RED : "A6A6A6", c.target ? 2 : 0.75);
+    lines(s, x + 0.06, y + 0.04, cw - 0.12, ch - 0.08,
+      [{ t: c.head, s: 11.5, c: c.target ? RED : (c.dim ? MID : BLACK) }].concat(c.lines.map((t) => ({ t, s: 9.2, c: c.dim ? MID : BLACK }))), 10, { after: 3 });
   });
-  const cy = 5.3;
-  subhead(s, P.sub2, L, cy - 0.02);
-  const cw = (CW - 0.08 * 4) / 5;
-  P.criteria.forEach((k, i) => {
-    const x = L + i * (cw + 0.08);
-    headerBox(s, x, cy + 0.34, cw, 0.3, k[0], BLUE, 10.5);
-    box(s, x, cy + 0.64, cw, 0.44, WHITE, BLUE, 1);
-    txt(s, x + 0.04, cy + 0.64, cw - 0.08, 0.44, k[1], 8.8);
-  });
+  const x2 = L + mw + 0.18, w2 = CW - mw - 0.18;
+  subhead(s, P.sub2, x2, 1.7, w2);
+  P.ways.forEach((r, i) => tagRow(s, x2, 2.1 + i * 0.78, w2, 0.7, r[0], r[1], r[2], 1.05));
+  headerBox(s, x2, 5.26, w2, 0.3, P.say.head, RED, 10.5);
+  box(s, x2, 5.56, w2, 0.62, WHITE, RED, 1);
+  lines(s, x2 + 0.05, 5.56, w2 - 0.1, 0.62, P.say.lines, 9.8, { after: 1 });
+  note(s, P.note, 6.27);
   banner(s, P.banner);
 }
 
-// ---------- 4, 5. 후보별 검토 ----------
-D.hansikReview.forEach((P) => {
-  const s = newSlide(P.title, P.notes);
-  headline(s, P.headline);
-  const gap = 0.12, w = (CW - gap * 2) / 3;
-  P.ids.forEach((id, i) => reviewCol(s, L + i * (w + gap), w, D.candidates[id], i));
-  note(s, P.note, 6.26);
-  banner(s, P.banner);
-});
-
-// ---------- 6. 비교와 우선순위 ----------
+// ---------- 4. 한식 후보 8개 비교 ----------
 {
   const P = D.hansikCompare;
   const s = newSlide(P.title, P.notes);
   headline(s, P.headline);
-  subhead(s, P.sub);
   const SYM = { 3: "●", 2: "◐", 1: "○" };
-  const head = ["후보"].concat(P.cols, ["종합"]);
+  const head = ["후보"].concat(P.cols, ["판정"]);
   const rows = [head].concat(P.rows.map((r) => {
-    const hi = r.rank === 1;
-    const fill = hi ? "FFF2CC" : undefined;
-    return [{ t: r.name, fill: hi ? "FFE699" : GRAY, s: 10 }]
-      .concat(r.cells.map((c) => ({ t: SYM[c[0]] + " " + c[1], fill, s: 8.8, c: c[0] === 1 ? RED : BLACK })))
-      .concat([{ t: r.total, fill, s: 10, c: hi ? RED : BLACK }]);
+    const fill = r.pick === 1 ? "FFF2CC" : (r.pick === 2 ? "E2EFDA" : undefined);
+    return [{ t: r.name, fill: r.pick === 1 ? "FFE699" : (r.pick === 2 ? "C6E0B4" : GRAY), s: 9.6 }]
+      .concat(r.cells.map((c) => ({ t: SYM[c[0]] + " " + c[1], fill, s: 8.4, c: c[0] === 1 ? RED : BLACK })))
+      .concat([{ t: r.total, fill, s: 9.6, c: r.pick === 1 ? RED : BLACK }]);
   }));
-  table(s, rows, L, 2.08, CW, [1.55, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 0.98], { rowH: 0.56, headSize: 10 });
-  note(s, P.legend, 6.06, 8.5);
-  note(s, P.note, 6.27);
+  table(s, rows, L, 1.74, CW, [1.5, 1.17, 1.3, 1.17, 1.1, 1.17, 1.22, 1.1], { rowH: 0.465, headSize: 9.8, margin: [1, 3, 1, 3] });
+  note(s, P.legend, 6.08, 8.5);
+  note(s, P.note, 6.28);
   banner(s, P.banner);
 }
 
-// ---------- 7. 권고 ----------
+// ---------- 5. 최종 3개 비교 ----------
+{
+  const P = D.hansikFinal;
+  const s = newSlide(P.title, P.notes);
+  headline(s, P.headline);
+  const gap = 0.12, w = (CW - gap * 2) / 3;
+  P.cols.forEach((c, i) => reviewCol(s, L + i * (w + gap), w, c, i));
+  note(s, P.note, 6.26);
+  banner(s, P.banner);
+}
+
+// ---------- 6. 한식 권고안과 대표 장면 ----------
 {
   const P = D.hansikReco;
   const s = newSlide(P.title, P.notes);
   headline(s, P.headline);
-  const w1 = 3.5, w2 = 2.95, w3 = 3.04, g = 0.12;
-  subhead(s, P.reco.head, L, 1.7, w1);
-  box(s, L, 2.08, w1, 0.7, "FFF2CC", RED, 1.5);
-  lines(s, L, 2.08, w1, 0.7, [{ t: P.reco.pick, s: 14, c: RED }, { t: P.reco.pickSub, s: 9.5 }]);
-  P.reco.reasons.forEach((r, i) => {
-    const y = 2.88 + i * 0.8;
-    box(s, L, y, 0.42, 0.72, NAVY, NAVY);
-    txt(s, L, y, 0.42, 0.72, String(i + 1), 14, WHITE);
-    box(s, L + 0.42, y, w1 - 0.42, 0.72, WHITE, NAVY, 1);
-    lines(s, L + 0.47, y, w1 - 0.52, 0.72, [{ t: r[0], s: 10.2 }, { t: r[1], s: 8.8, c: MID }]);
-  });
-  const x2 = L + w1 + g;
-  subhead(s, P.absorb.head, x2, 1.7, w2);
-  P.absorb.items.forEach((r, i) => {
-    const y = 2.08 + i * 1.0;
-    headerBox(s, x2, y, w2, 0.28, r[0], BLUE, 10);
-    box(s, x2, y + 0.28, w2, 0.64, WHITE, BLUE, 1);
-    lines(s, x2 + 0.04, y + 0.28, w2 - 0.08, 0.64, [{ t: r[1], s: 9.8 }, { t: r[2], s: 8.6, c: MID }]);
-  });
-  const x3 = x2 + w2 + g;
-  subhead(s, P.options.head, x3, 1.7, w3);
-  P.options.items.forEach((r, i) => {
-    const y = 2.08 + i * 1.34, h = 1.24;
-    headerBox(s, x3, y, w3, 0.3, r.head, i === 0 ? RED : NAVY, 10.5);
-    box(s, x3, y + 0.3, w3, h - 0.3, WHITE, i === 0 ? RED : NAVY, 1);
-    lines(s, x3 + 0.05, y + 0.3, w3 - 0.1, h - 0.3, r.lines, 9.3, { after: 2 });
-  });
+  const iw = 4.5;
+  pic(s, "h_hall.jpg", L, 1.72, iw, 2.55);
+  const sw = (iw - 0.1) / 3;
+  [["h_door.jpg", "돌문과 살창"], ["h_seat.jpg", "정자석 한 칸"], ["h_table.jpg", "점심 한 상"]].forEach((a, i) => pic(s, a[0], L + i * (sw + 0.05), 4.33, sw, 1.3, a[1]));
+  txt(s, L, 5.85, iw, 0.18, P.imgNote, 7.5, MID);
+  const x2 = L + iw + 0.18, w2 = CW - iw - 0.18;
+  box(s, x2, 1.72, w2, 1.0, "FFF2CC", RED, 1.5);
+  lines(s, x2 + 0.06, 1.72, w2 - 0.12, 1.0, [{ t: P.scene.copy, s: 16, c: RED }, { t: P.scene.line1, s: 9.8 }, { t: P.scene.line2, s: 9.8 }], 10, { after: 2 });
+  P.reasons.forEach((r, i) => tagRow(s, x2, 2.82 + i * 0.6, w2, 0.54, r[0], r[1], r[2], 1.05));
+  headerBox(s, x2, 4.66, w2, 0.28, P.absorb.head, BLUE, 10.2);
+  box(s, x2, 4.94, w2, 1.24, WHITE, BLUE, 1);
+  lines(s, x2 + 0.05, 4.94, w2 - 0.1, 1.24, num(P.absorb.lines), 9.6, { after: 3 });
   note(s, P.note, 6.27);
   banner(s, P.banner);
 }
+
+// ---------- 7. 한식 예상 질문과 답 ----------
+{
+  const P = D.hansikQA;
+  const s = newSlide(P.title, P.notes);
+  headline(s, P.headline);
+  const gap = 0.12, w = (CW - gap * 2) / 3;
+  P.cols.forEach((c, i) => {
+    const x = L + i * (w + gap);
+    s.addShape(RECT, { x, y: 1.7, w, h: 0.56, fill: { color: NAVY }, line: { color: NAVY } });
+    s.addText([{ text: "Q" + (i + 1) + ". ", options: { color: GOLD } }, { text: c.q, options: { color: WHITE } }],
+      { x: x + 0.05, y: 1.7, w: w - 0.1, h: 0.56, fontFace: F, fontSize: 11.5, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    box(s, x, 2.3, w, 0.5, GRAY, "D9D9D9");
+    txt(s, x + 0.05, 2.3, w - 0.1, 0.5, c.a, 10.5, RED);
+    box(s, x, 2.86, w, 0.7 * c.rows.length + 0.08, WHITE, NAVY, 1);
+    c.rows.forEach((r, k) => {
+      const y = 2.92 + k * 0.7;
+      box(s, x + 0.07, y + 0.03, 0.78, 0.6, PALE, PALE);
+      txt(s, x + 0.07, y + 0.03, 0.78, 0.6, r[0], 9, NAVY);
+      txt(s, x + 0.9, y + 0.03, w - 0.95, 0.31, r[1], 9.3, BLACK);
+      txt(s, x + 0.9, y + 0.32, w - 0.95, 0.31, r[2], 8.5, MID);
+    });
+  });
+  headerBox(s, L, 5.16, 1.5, 0.98, P.todo.head, RED, 10.5);
+  box(s, L + 1.5, 5.16, CW - 1.5, 0.98, WHITE, RED, 1);
+  lines(s, L + 1.56, 5.16, CW - 1.62, 0.98, num(P.todo.lines), 9.8, { after: 2 });
+  note(s, P.note, 6.27);
+  banner(s, P.banner);
+}
+
+// ---------- 양식 시장: 성장 브랜드 ----------
+{
+  const P = D.yangsikMarket;
+  const s = newSlide(P.title, P.notes);
+  headline(s, P.headline);
+  const lw = 3.3, x2 = L + lw + 0.14, rw = CW - lw - 0.14;
+  subhead(s, P.chart.head, L, 1.7, lw);
+  box(s, L, 2.06, lw, 2.5, WHITE, "BFBFBF");
+  s.addChart(pres.charts.BAR, [{ name: P.chart.series, labels: P.chart.labels, values: P.chart.values }], {
+    x: L + 0.05, y: 2.1, w: lw - 0.1, h: 2.42, barDir: "col", chartColors: P.chart.colors, chartColorsOpacity: 100,
+    showValue: true, dataLabelFontFace: F, dataLabelFontSize: 9, dataLabelFontBold: true, dataLabelFormatCode: "#,##0",
+    catAxisLabelFontFace: F, catAxisLabelFontSize: 9, catAxisLabelFontBold: true,
+    valAxisHidden: true, valGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 55,
+  });
+  subhead(s, P.sub, x2, 1.7, rw);
+  table(s, P.table, x2, 2.06, rw, [1.5, 1.75, 1.3, 1.74], { rowH: 0.357, fontSize: 8.8, headSize: 9.5, margin: [1, 3, 1, 3] });
+  const y3 = 4.7, hw = (CW - 0.12) / 2;
+  card(s, L, y3, hw, 1.46, P.common.head, P.common.lines, { color: BLUE, size: 9.6 });
+  card(s, L + hw + 0.12, y3, hw, 1.46, P.risk.head, P.risk.lines, { color: RED, size: 9.6 });
+  note(s, P.note, 6.27);
+  banner(s, P.banner);
+}
+
+// ---------- 브랜드 2개 비교 장 (국내, 일본) ----------
+D.yangsikBrands.forEach((P) => {
+  const s = newSlide(P.title, P.notes);
+  headline(s, P.headline);
+  const hw = (CW - 0.16) / 2;
+  P.brands.forEach((b, i) => {
+    const x = L + i * (hw + 0.16);
+    headerBox(s, x, 1.7, hw, 0.34, b.name, NAVY, 12);
+    const pw = (hw - 0.08) / 2;
+    const ph = 1.25;
+    b.imgs.forEach((f, k) => pic(s, f[0], x + k * (pw + 0.08), 2.08, pw, ph, f[1]));
+    const ty = 2.08 + ph + 0.22;
+    b.rows.forEach((r, k) => tagRow(s, x, ty + k * 0.5, hw, 0.45, r[0], r[1], r[2], 0.95));
+    const by = ty + b.rows.length * 0.5 + 0.04;
+    headerBox(s, x, by, 0.95, 6.2 - by, b.take.head, RED, 9.8);
+    box(s, x + 0.95, by, hw - 0.95, 6.2 - by, WHITE, RED, 1);
+    lines(s, x + 1.0, by, hw - 1.05, 6.2 - by, b.take.lines, 9.3, { after: 1 });
+  });
+  note(s, P.note, 6.27);
+  banner(s, P.banner);
+});
+
 
 // ---------- 8. 양식 콘셉트 ----------
 {
@@ -277,7 +347,7 @@ D.hansikReview.forEach((P) => {
     lines(s, x + 0.05, 2.02, w - 0.1, 0.92, [{ t: c.a, s: 11.5, c: RED }, { t: c.b, s: 9.3 }, { t: c.c, s: 9.3, c: MID }], 10, { after: 3 });
   });
   subhead(s, P.sub, L, 3.06);
-  table(s, P.table, L, 3.42, CW, [1.35, 2.6, 2.6, 3.18], { rowH: 0.44, fontSize: 9.3, headSize: 10.5 });
+  table(s, P.table, L, 3.42, CW, [1.35, 2.6, 2.6, 3.18], { rowH: 0.385, fontSize: 9.3, headSize: 10.5 });
   note(s, P.note, 6.27);
   banner(s, P.banner);
 }
@@ -371,7 +441,7 @@ D.hansikReview.forEach((P) => {
   const P = D.decide;
   const s = newSlide(P.title, P.notes);
   headline(s, P.headline);
-  table(s, P.table, L, 1.82, CW, [0.6, 2.2, 5.33, 1.6], { rowH: 0.7, fontSize: 10.3, headSize: 11 });
+  table(s, P.table, L, 1.82, CW, [0.6, 2.2, 5.33, 1.6], { rowH: 0.62, fontSize: 10.3, headSize: 11 });
   banner(s, P.banner);
 }
 
