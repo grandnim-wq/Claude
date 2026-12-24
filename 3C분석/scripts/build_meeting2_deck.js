@@ -208,33 +208,78 @@ function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
   banner(s, P.banner);
 }
 
-// ---------- 4. 한식 후보 8개 비교 ----------
+// ---------- 한식 4개 카테고리 : 잘되는 브랜드 ----------
+{
+  const P = D.hansikHot;
+  const s = newSlide(P.title, P.notes);
+  headline(s, P.headline);
+  const gap = 0.1, w = (CW - gap * 3) / 4;
+  P.cols.forEach((c, i) => {
+    const x = L + i * (w + gap);
+    s.addShape(RECT, { x, y: 1.7, w, h: 0.4, fill: { color: NAVY }, line: { color: NAVY } });
+    s.addText([{ text: c.no + " ", options: { color: GOLD } }, { text: c.name, options: { color: WHITE } }],
+      { x, y: 1.7, w, h: 0.4, fontFace: F, fontSize: 11.5, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    box(s, x, 2.13, w, 0.5, GRAY, "D9D9D9");
+    lines(s, x + 0.03, 2.13, w - 0.06, 0.5, [{ t: c.trendHead, s: 8.3, c: MID }, { t: c.trend, s: 9.3, c: RED }], 9, { after: 0 });
+    c.brands.forEach((r, k) => {
+      const y = 2.69 + k * 0.66;
+      box(s, x, y, w, 0.6, WHITE, NAVY, 1);
+      lines(s, x + 0.04, y, w - 0.08, 0.6, [{ t: r[0], s: 10, c: NAVY }, { t: r[1], s: 8.5 }, { t: r[2], s: 8.2, c: MID }], 9, { after: 0 });
+    });
+    const by = 2.69 + c.brands.length * 0.66 + 0.02;
+    headerBox(s, x, by, w, 0.26, "잘되는 이유", RED, 9.5);
+    box(s, x, by + 0.26, w, 6.2 - by - 0.26, WHITE, RED, 1);
+    lines(s, x + 0.04, by + 0.26, w - 0.08, 6.2 - by - 0.26, c.why, 9.2, { after: 1 });
+  });
+  note(s, P.note, 6.27);
+  banner(s, P.banner);
+}
+
+// ---------- 한식 브랜드 제안 4종 ----------
+{
+  const P = D.hansikProposals;
+  const s = newSlide(P.title, P.notes);
+  headline(s, P.headline);
+  const gap = 0.1, w = (CW - gap * 3) / 4;
+  P.cols.forEach((c, i) => {
+    const x = L + i * (w + gap);
+    s.addShape(RECT, { x, y: 1.7, w, h: 0.4, fill: { color: c.pick ? RED : NAVY }, line: { color: c.pick ? RED : NAVY } });
+    s.addText([{ text: c.no + " ", options: { color: GOLD } }, { text: c.name, options: { color: WHITE } }],
+      { x, y: 1.7, w, h: 0.4, fontFace: F, fontSize: 11, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    pic(s, c.img, x, 2.13, w, 1.1, c.cap);
+    box(s, x, 3.42, w, 0.5, c.pick ? "FFF2CC" : GRAY, c.pick ? RED : "D9D9D9");
+    txt(s, x + 0.04, 3.42, w - 0.08, 0.5, c.concept, 9.6, RED);
+    c.rows.forEach((r, k) => {
+      const y = 3.97 + k * 0.56;
+      box(s, x, y, 0.62, 0.5, PALE, PALE); txt(s, x, y, 0.62, 0.5, r[0], 8.6, NAVY);
+      box(s, x + 0.62, y, w - 0.62, 0.5, WHITE, NAVY, 1);
+      lines(s, x + 0.65, y, w - 0.68, 0.5, [{ t: r[1], s: 8.8 }, { t: r[2], s: 8, c: MID }], 9, { after: 0 });
+    });
+  });
+  note(s, P.note, 6.27);
+  banner(s, P.banner);
+}
+
+// ---------- 한식 제안 4종 비교 ----------
 {
   const P = D.hansikCompare;
   const s = newSlide(P.title, P.notes);
   headline(s, P.headline);
+  subhead(s, P.sub);
   const SYM = { 3: "●", 2: "◐", 1: "○" };
-  const head = ["후보"].concat(P.cols, ["판정"]);
+  const head = ["브랜드 제안"].concat(P.cols, ["판정"]);
   const rows = [head].concat(P.rows.map((r) => {
     const fill = r.pick === 1 ? "FFF2CC" : (r.pick === 2 ? "E2EFDA" : undefined);
-    return [{ t: r.name, fill: r.pick === 1 ? "FFE699" : (r.pick === 2 ? "C6E0B4" : GRAY), s: 9.6 }]
-      .concat(r.cells.map((c) => ({ t: SYM[c[0]] + " " + c[1], fill, s: 8.4, c: c[0] === 1 ? RED : BLACK })))
-      .concat([{ t: r.total, fill, s: 9.6, c: r.pick === 1 ? RED : BLACK }]);
+    return [{ t: r.name, fill: r.pick === 1 ? "FFE699" : (r.pick === 2 ? "C6E0B4" : GRAY), s: 9.8 }]
+      .concat(r.cells.map((c) => (typeof c === "string" ? { t: c, fill, s: 8.8 } : { t: SYM[c[0]] + " " + c[1], fill, s: 8.8, c: c[0] === 1 ? RED : BLACK })))
+      .concat([{ t: r.total, fill, s: 10, c: r.pick === 1 ? RED : BLACK }]);
   }));
-  table(s, rows, L, 1.74, CW, [1.5, 1.17, 1.3, 1.17, 1.1, 1.17, 1.22, 1.1], { rowH: 0.465, headSize: 9.8, margin: [1, 3, 1, 3] });
-  note(s, P.legend, 6.08, 8.5);
-  note(s, P.note, 6.28);
-  banner(s, P.banner);
-}
-
-// ---------- 5. 최종 3개 비교 ----------
-{
-  const P = D.hansikFinal;
-  const s = newSlide(P.title, P.notes);
-  headline(s, P.headline);
-  const gap = 0.12, w = (CW - gap * 2) / 3;
-  P.cols.forEach((c, i) => reviewCol(s, L + i * (w + gap), w, c, i));
-  note(s, P.note, 6.26);
+  table(s, rows, L, 2.08, CW, [1.5, 1.12, 1.25, 1.2, 1.05, 1.2, 1.36, 1.05], { rowH: 0.66, headSize: 9.8, margin: [1, 3, 1, 3] });
+  const y2 = 5.46;
+  headerBox(s, L, y2, 1.5, 0.74, P.refer.head, MID, 10);
+  box(s, L + 1.5, y2, CW - 1.5, 0.74, WHITE, MID, 1);
+  lines(s, L + 1.55, y2, CW - 1.6, 0.74, P.refer.lines, 9.3, { after: 1 });
+  note(s, P.legend, 6.27, 8);
   banner(s, P.banner);
 }
 
