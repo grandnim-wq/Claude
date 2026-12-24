@@ -18,7 +18,7 @@ def fit(src, name, ratio, box=None, maxw=1400):
     im.save(os.path.join(OUT, name), quality=88)
 
 # 한식: 사용자 제공 공간 비교 PDF 2쪽(창희옥 시안)에서 추출한 그림을 칸별로 자름
-fit("hansik/gpt-000.png", "h_hall.jpg", 4.5 / 2.55, (0, 0, 960, 545))  # 사용자 선택 시안(창희옥 2쪽)을 자르지 않고 씀
+fit("hansik/gpt-000.png", "h_hall.jpg", 4.5 / 2.55, (150, 165, 820, 545))  # 사용자 지시(12-24): 유리 천창, 높은 층고는 제외라 윗부분을 잘라 냄
 fit("hansik/gpt-000.png", "h_door.jpg", 1.45 / 1.3, (0, 553, 322, 960))
 fit("hansik/gpt-000.png", "h_seat.jpg", 1.45 / 1.3, (328, 553, 642, 960))
 fit("hansik/gpt-000.png", "h_table.jpg", 1.45 / 1.3, (648, 553, 960, 960))
