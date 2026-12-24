@@ -379,20 +379,26 @@ D.yangsikBrands.forEach((P) => {
 });
 
 
-// ---------- 8. 양식 콘셉트 ----------
+// ---------- 8. 양식 콘셉트와 대표 장면 ----------
 {
   const P = D.yangsikConcept;
   const s = newSlide(P.title, P.notes);
   headline(s, P.headline);
-  const gap = 0.12, w = (CW - gap * 2) / 3;
-  P.define.forEach((c, i) => {
-    const x = L + i * (w + gap);
-    headerBox(s, x, 1.7, w, 0.32, c.head, NAVY, 11);
-    box(s, x, 2.02, w, 0.92, WHITE, NAVY, 1);
-    lines(s, x + 0.05, 2.02, w - 0.1, 0.92, [{ t: c.a, s: 11.5, c: RED }, { t: c.b, s: 9.3 }, { t: c.c, s: 9.3, c: MID }], 10, { after: 3 });
-  });
-  subhead(s, P.sub, L, 3.06);
-  table(s, P.table, L, 3.42, CW, [1.35, 2.6, 2.6, 3.18], { rowH: 0.385, fontSize: 9.3, headSize: 10.5 });
+  // 왼쪽 그림: AI 시안(y_scene.jpg)이 있으면 큰 그림 1 + 작은 그림 2, 없으면 사업부 보유 사진 1장 (prep_meeting2_images.py)
+  const iw = 4.5, ph = 2.3;
+  if (require("fs").existsSync(IMG("y_scene.jpg"))) {
+    const mw = 3.0, sw = iw - mw - 0.06, sh = (ph - 0.22) / 2;
+    pic(s, "y_scene.jpg", L, 1.72, mw, ph, P.imgs.scene);
+    [["y_table_s.jpg", P.imgs.table], ["y_pizza_s.jpg", P.imgs.pizza]].forEach((a, i) => pic(s, a[0], L + mw + 0.06, 1.72 + i * (sh + 0.22), sw, sh, a[1]));
+  } else {
+    pic(s, "y_table.jpg", L, 1.72, iw, ph, P.imgs.table);
+  }
+  const x2 = L + iw + 0.18, w2 = CW - iw - 0.18;
+  box(s, x2, 1.72, w2, 0.88, "FFF2CC", RED, 1.5);
+  lines(s, x2 + 0.06, 1.72, w2 - 0.12, 0.88, [{ t: P.scene.copy, s: 17, c: RED }, { t: P.scene.line1, s: 9.6 }, { t: P.scene.line2, s: 9.6 }], 10, { after: 2 });
+  P.reasons.forEach((r, i) => tagRow(s, x2, 2.68 + i * 0.405, w2, 0.375, r[0], r[1], r[2], 0.95));
+  subhead(s, P.sub, L, 4.4);
+  table(s, P.table, L, 4.73, CW, [1.35, 2.6, 2.6, 3.18], { rowH: 0.29, fontSize: 9.2, headSize: 10 });
   note(s, P.note, 6.27);
   banner(s, P.banner);
 }
@@ -405,15 +411,19 @@ D.yangsikBrands.forEach((P) => {
   subhead(s, P.sub);
   const gap = 0.3, w = (CW - gap * 2) / 3;
   P.steps.forEach((c, i) => {
-    const x = L + i * (w + gap), top = 2.5 - i * 0.2, h = 4.45 - top;
-    headerBox(s, x, top, w, 0.4, c.head, c.main ? RED : NAVY, 12);
-    box(s, x, top + 0.4, w, h - 0.4, c.main ? "FFF2CC" : WHITE, c.main ? RED : NAVY, 1.25);
-    lines(s, x + 0.06, top + 0.4, w - 0.12, h - 0.4, [{ t: c.price, s: 13, c: RED }].concat(c.menus.map((t) => ({ t, s: 10 }))).concat([{ t: c.role, s: 9, c: MID }]), 10, { after: 4 });
-    if (i < 2) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + w + 0.04, y: 3.3, w: gap - 0.08, h: 0.36, fill: { color: MID }, line: { color: MID } });
+    const x = L + i * (w + gap), top = 2.34 - i * 0.14, h = 3.86 - top;
+    headerBox(s, x, top, w, 0.34, c.head, c.main ? RED : NAVY, 11.5);
+    box(s, x, top + 0.34, w, h - 0.34, c.main ? "FFF2CC" : WHITE, c.main ? RED : NAVY, 1.25);
+    lines(s, x + 0.06, top + 0.34, w - 0.12, h - 0.34, [{ t: c.price, s: 12.5, c: RED }].concat(c.menus.map((t) => ({ t, s: 9.6 }))).concat([{ t: c.role, s: 8.8, c: MID }]), 10, { after: 2 });
+    if (i < 2) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + w + 0.04, y: 2.95, w: gap - 0.08, h: 0.34, fill: { color: MID }, line: { color: MID } });
   });
-  const y2 = 4.6, hw = (CW - 0.12) / 2;
-  card(s, L, y2, hw, 1.6, P.table1.head, P.table1.lines, { color: BLUE, size: 9.8 });
-  card(s, L + hw + 0.12, y2, hw, 1.6, P.table2.head, P.table2.lines, { color: NAVY, size: 9.8 });
+  // 아래 왼쪽: 메뉴별 노동강도와 1팩 제품화 (12-24 사용자 판단 기준), 오른쪽: 테이블 단가와 운영
+  const y2 = 3.98, tw = 6.0, cw2 = CW - tw - 0.12;
+  const SYM = { 3: "●", 2: "◐", 1: "○" };
+  subhead(s, P.items.head, L, y2, tw);
+  const rows = P.items.table.map((r, ri) => r.map((c) => (ri === 0 || typeof c === "string" ? c : { t: SYM[c[0]] + " " + c[1], c: c[0] === 1 ? RED : BLACK })));
+  table(s, rows, L, y2 + 0.32, tw, [1.4, 2.25, 0.9, 1.45], { rowH: 0.27, fontSize: 8.8, headSize: 9.3, margin: [1, 3, 1, 3] });
+  card(s, L + tw + 0.12, y2, cw2, 6.2 - y2, P.table1.head, P.table1.lines, { color: BLUE, size: 9.2 });
   note(s, P.note, 6.27);
   banner(s, P.banner);
 }
@@ -425,23 +435,24 @@ D.yangsikBrands.forEach((P) => {
   headline(s, P.headline);
   const hw = (CW - 0.14) / 2, x2 = L + hw + 0.14;
   subhead(s, P.space.head, L, 1.7, hw);
+  const pw = 2.0, ph = 2.39;
+  pic(s, P.space.img[0], L, 2.06, pw, ph);
+  const tx = L + pw + 0.08, tw = hw - pw - 0.08, th = (ph - 0.12) / 3;
   P.space.items.forEach((r, i) => {
-    const y = 2.08 + i * 0.6;
-    box(s, L, y, 1.3, 0.52, PALE, PALE);
-    txt(s, L, y, 1.3, 0.52, r[0], 9.8, NAVY);
-    box(s, L + 1.3, y, hw - 1.3, 0.52, WHITE, NAVY, 1);
-    lines(s, L + 1.34, y, hw - 1.38, 0.52, [{ t: r[1], s: 9.8 }, { t: r[2], s: 8.5, c: MID }], 10, { after: 0 });
+    const y = 2.06 + i * (th + 0.06);
+    headerBox(s, tx, y, tw, 0.24, r[0], NAVY, 9.5);
+    box(s, tx, y + 0.24, tw, th - 0.24, WHITE, NAVY, 1);
+    lines(s, tx + 0.03, y + 0.24, tw - 0.06, th - 0.24, [{ t: r[1], s: 9.3 }, { t: r[2], s: 8.3, c: MID }], 9, { after: 0 });
   });
   subhead(s, P.area.head, x2, 1.7, hw);
-  const big = (CW - 0.14) / 2;
   P.area.kpis.forEach((k, i) => {
     const kw = (hw - 0.16) / 3, x = x2 + i * (kw + 0.08);
     box(s, x, 2.08, kw, 0.98, GRAY, "D9D9D9");
     lines(s, x, 2.08, kw, 0.98, [{ t: k[0], s: 8.8, c: MID }, { t: k[1], s: 15, c: i === 2 ? RED : NAVY }, { t: k[2], s: 8, c: MID }], 10, { after: 1 });
   });
-  card(s, x2, 3.16, hw, 1.28, P.area.cond.head, P.area.cond.lines, { color: NAVY, size: 9.5 });
+  card(s, x2, 3.16, hw, 1.28, P.area.cond.head, P.area.cond.lines, { color: NAVY, size: 9.3 });
   subhead(s, P.size.head, L, 4.56);
-  table(s, P.size.table, L, 4.9, CW, [1.7, 2.1, 2.0, 3.93], { rowH: 0.33, fontSize: 9.2, headSize: 9.8 });
+  table(s, P.size.table, L, 4.9, CW, [1.7, 1.6, 2.3, 4.13], { rowH: 0.33, fontSize: 9.2, headSize: 9.8 });
   note(s, P.note, 6.27);
   banner(s, P.banner);
 }
@@ -461,12 +472,13 @@ D.yangsikBrands.forEach((P) => {
     valAxisHidden: true, valGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 60,
   });
   subhead(s, P.target.head, x2, 1.7, rw);
+  const trh = 2.5 / P.target.rows.length;
   P.target.rows.forEach((r, i) => {
-    const y = 2.06 + i * 0.63;
-    box(s, x2, y, 1.25, 0.55, NAVY, NAVY);
-    txt(s, x2, y, 1.25, 0.55, r[0], 10, WHITE);
-    box(s, x2 + 1.25, y, rw - 1.25, 0.55, WHITE, NAVY, 1);
-    lines(s, x2 + 1.3, y, rw - 1.35, 0.55, [{ t: r[1], s: 10.5, c: r[3] ? RED : BLACK }, { t: r[2], s: 8.5, c: MID }], 10, { after: 0 });
+    const y = 2.06 + i * trh, h = trh - 0.06;
+    box(s, x2, y, 1.1, h, NAVY, NAVY);
+    txt(s, x2, y, 1.1, h, r[0], 10, WHITE);
+    box(s, x2 + 1.1, y, rw - 1.1, h, WHITE, NAVY, 1);
+    lines(s, x2 + 1.14, y, rw - 1.18, h, [{ t: r[1], s: 10.2, c: r[3] ? RED : BLACK }, { t: r[2], s: 8.2, c: MID }], 10, { after: 0 });
   });
   subhead(s, P.sched.head, L, 4.68);
   const n = P.sched.steps.length, sw = (CW - 0.06 * (n - 1)) / n;

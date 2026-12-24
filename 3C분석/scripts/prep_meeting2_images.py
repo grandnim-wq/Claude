@@ -31,6 +31,15 @@ for src, name in [
     ("yangsik/saizeriya_interior_1.jpg", "y_sai1.jpg"), ("yangsik/saizeriya_menu_4.jpg", "y_sai2.jpg"),
 ]:
     fit(src, name, R)
+# 양식 콘셉트 장. 사용자가 AI 시안 원본을 yangsik/ai_scene_user.* 로 올리면 y_scene.jpg가 생기고,
+# build_meeting2_deck.js가 큰 그림 1(시안) + 작은 그림 2(1차 보고 사진) 배치로 바꿈. 없으면 1차 보고 사진 2장을 나란히 둠
+PIZZA, TABLE, LAYOUT = "yangsik/user_detroit_pizza_1차보고.jpg", "yangsik/user_pizza_pasta_table_1차보고.jpg", "yangsik/layout_open_kitchen.png"
+scene = next((f"yangsik/ai_scene_user.{e}" for e in ("webp", "png", "jpg", "jpeg") if os.path.exists(os.path.join(B, f"yangsik/ai_scene_user.{e}"))), None)
+if os.path.exists(os.path.join(OUT, "y_scene.jpg")): os.remove(os.path.join(OUT, "y_scene.jpg"))
+if scene: fit(scene, "y_scene.jpg", 3.0 / 2.3)
+fit(TABLE, "y_table.jpg", 4.5 / 2.3, (0, 245, 554, 528))   # 시안이 없을 때 큰 그림: 사각 피자가 가운데 오게 자름
+fit(TABLE, "y_table_s.jpg", 1.44 / 1.04); fit(PIZZA, "y_pizza_s.jpg", 1.44 / 1.04, (0, 380, 1000, 1000))
+fit(LAYOUT, "y_layout.jpg", 2.0 / 2.39, (50, 80, 930, 1132))   # 공간과 상권 장 배치 개념도(scripts/draw_yangsik_layout.py)
 # 한식 제안 4종 카드 사진 (보도, 공공 관광 사진)
 for src, name in [
     ("hansik_hot/kimchi_dodam_hyehwa_visitkorea.jpg", "k_kimchi.jpg"), ("hansik_hot/makguksu_gogiri_gg_3.jpg", "k_makguksu.jpg"),
