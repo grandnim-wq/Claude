@@ -37,7 +37,7 @@ for src, name in [
 PIZZA, TABLE, LAYOUT = "yangsik/user_detroit_pizza_1차보고.jpg", "yangsik/user_pizza_pasta_table_1차보고.jpg", "yangsik/layout_open_kitchen.png"
 scene = next((f"yangsik/ai_scene_user.{e}" for e in ("webp", "png", "jpg", "jpeg") if os.path.exists(os.path.join(B, f"yangsik/ai_scene_user.{e}"))), None)
 if os.path.exists(os.path.join(OUT, "y_scene.jpg")): os.remove(os.path.join(OUT, "y_scene.jpg"))
-if scene: fit(scene, "y_scene.jpg", 3.0 / 2.3)
+if scene: fit(scene, "y_scene.jpg", 4.5 / 2.3)   # 12-25 최종 콘셉트 시안(16:9)은 큰 그림 한 장
 fit(TABLE, "y_table.jpg", 4.5 / 2.3, (0, 245, 554, 528))   # 시안이 없을 때 큰 그림: 사각 피자가 가운데 오게 자름
 fit(TABLE, "y_table_s.jpg", 1.44 / 1.04); fit(PIZZA, "y_pizza_s.jpg", 1.44 / 1.04, (0, 380, 1000, 1000))
 fit("yangsik/texasroadhouse_jamsil_interior_1.jpg", "y_space.jpg", 4.5 / 2.3)   # 콘셉트 장 큰 그림: 미국식 패밀리레스토랑 공간 참고(12-24 사용자 지시로 피자 사진에서 교체)

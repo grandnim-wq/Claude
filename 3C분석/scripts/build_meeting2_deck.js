@@ -385,9 +385,7 @@ D.yangsikBrands.forEach((P) => {
   // 왼쪽 그림: AI 시안(y_scene.jpg)이 있으면 큰 그림 1 + 작은 그림 2, 없으면 사업부 보유 사진 1장 (prep_meeting2_images.py)
   const iw = 4.5, ph = 2.3;
   if (require("fs").existsSync(IMG("y_scene.jpg"))) {
-    const mw = 3.0, sw = iw - mw - 0.06, sh = (ph - 0.22) / 2;
-    pic(s, "y_scene.jpg", L, 1.72, mw, ph, P.imgs.scene);
-    [["y_table_s.jpg", P.imgs.table], ["y_pizza_s.jpg", P.imgs.pizza]].forEach((a, i) => pic(s, a[0], L + mw + 0.06, 1.72 + i * (sh + 0.22), sw, sh, a[1]));
+    pic(s, "y_scene.jpg", L, 1.72, iw, ph, P.imgs.scene);   // 12-25 사용자 제공 최종 콘셉트 시안은 큰 그림 한 장으로 넣음
   } else {
     pic(s, "y_space.jpg", L, 1.72, iw, ph, P.imgs.space);
   }
