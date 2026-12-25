@@ -18,7 +18,7 @@ def fit(src, name, ratio, box=None, maxw=1400):
     im.save(os.path.join(OUT, name), quality=88)
 
 # 한식: 사용자 제공 공간 비교 PDF 2쪽(창희옥 시안)에서 추출한 그림을 칸별로 자름
-fit("hansik/gpt-000.png", "h_hall.jpg", 4.5 / 2.55, (0, 78, 960, 545))  # 창희옥 시안의 매장 전체 뷰(12-24 사용자 지시로 큰 그림 복귀)
+fit("hansik/gpt_center_kitchen_v2_user.webp", "h_hall.jpg", 4.5 / 2.55)  # 사용자가 GPT로 생성한 한식 콘셉트 시안(12-25): 센터 주방, 대형 후드, 솥 2개와 철판
 fit("hansik/canva_center_kitchen_user.webp", "h_center.jpg", 1.45 / 1.3)  # 센터 주방 시안, 위쪽을 자르지 않고 작은 칸에 배치
 fit("hansik/gpt-000.png", "h_door.jpg", 1.45 / 1.3, (0, 553, 322, 960))
 fit("hansik/gpt-000.png", "h_seat.jpg", 1.45 / 1.3, (328, 553, 642, 960))

@@ -289,7 +289,7 @@ function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
   const iw = 4.5;
   pic(s, "h_hall.jpg", L, 1.72, iw, 2.55);
   const sw = (iw - 0.1) / 3;
-  [["h_door.jpg", "돌문과 살창"], ["h_seat.jpg", "정자석 한 칸"], ["h_center.jpg", "센터 주방 닷지"]].forEach((a, i) => pic(s, a[0], L + i * (sw + 0.05), 4.33, sw, 1.3, a[1]));
+  [["h_door.jpg", "돌문과 살창"], ["h_seat.jpg", "정자석 한 칸"], ["h_table.jpg", "점심 한 상"]].forEach((a, i) => pic(s, a[0], L + i * (sw + 0.05), 4.33, sw, 1.3, a[1]));
   txt(s, L, 5.85, iw, 0.18, P.imgNote, 7.5, MID);
   const x2 = L + iw + 0.18, w2 = CW - iw - 0.18;
   box(s, x2, 1.72, w2, 1.0, "FFF2CC", RED, 1.5);
