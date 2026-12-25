@@ -85,7 +85,7 @@ function table(s, rows, x, y, w, colW, opt = {}) {
     const c = typeof cell === "string" ? { t: cell } : cell;
     const isHead = ri === 0, isFirst = ci === 0;
     return {
-      text: c.t, options: {
+      text: c.runs ? c.runs.map((r, k) => ({ text: r.t, options: { fontFace: F, bold: true, fontSize: r.s, color: r.c || BLACK, breakLine: k < c.runs.length - 1 } })) : c.t, options: {
         fontFace: F, bold: true, fontSize: isHead ? (opt.headSize || fs + 0.5) : (c.s || fs),
         color: isHead ? WHITE : (c.c || BLACK), fill: { color: isHead ? NAVY : (c.fill || (isFirst ? GRAY : WHITE)) },
         align: c.align || "center", valign: "middle", border: { type: "solid", pt: 0.75, color: BLACK }, margin: opt.margin || [2, 4, 2, 4],
@@ -104,7 +104,8 @@ function pic(s, f, x, y, w, h, cap) {
   s.addShape(RECT, { x, y, w, h, fill: { type: "none" }, line: { color: "7F7F7F", width: 0.5 } });
   if (cap) txt(s, x, y + h + 0.01, w, 0.17, cap, 7.5, MID);
 }
-const SYM = { 3: "●", 2: "◐", 1: "○" };
+const SYM = { 3: "유리", 2: "보통", 1: "불리" }; // 2026-12-25 사용자 지시: 기호 대신 한글
+const SYMC = { 3: BLUE, 2: BLACK, 1: MID };
 
 // ---------- 1. 표지 ----------
 {
@@ -194,7 +195,7 @@ console.log(HS.map((r) => [r.name, r.total, r.noKnow].join(" ")).join(" | "));
   const head = ["콘셉트", "구매주기\n(15)", "화제성\n(15)", "수요 방향\n(10)", "객단가 구조\n(15)", "노동강도·확장성\n(20)", "보유 노하우\n(25)", "성공 가능성\n(노하우 제외)", "판정"];
   const rows = [head].concat(HS.map((r) => {
     const fill = r.pick ? "FFF2CC" : undefined;
-    const cells = r.sc.map((v, i) => ({ t: SYM[v] + "\n" + r.memo[i], s: 8.3, fill }));
+    const cells = r.sc.map((v, i) => ({ runs: [{ t: SYM[v], s: 10.5, c: SYMC[v] }, { t: r.memo[i], s: 8, c: BLACK }], s: 8.3, fill }));
     return [{ t: r.name, fill: r.pick ? "FFF2CC" : undefined, s: 10.5, c: r.pick ? RED : BLACK }].concat(cells, [
       { t: r.total + "%\n(" + r.noKnow + "%)", s: 10, c: r.pick ? RED : BLACK, fill },
       { t: r.verdict, s: 9.5, c: r.pick ? RED : BLACK, fill },
@@ -203,7 +204,7 @@ console.log(HS.map((r) => [r.name, r.total, r.noKnow].join(" ")).join(" | "));
   table(s, rows, L, 1.74, CW, [1.12, 1.02, 1.02, 0.98, 1.18, 1.22, 1.12, 1.05, 1.02], { rowH: 0.57, fontSize: 8.3, headSize: 9, margin: [1, 2, 1, 2] });
   box(s, L, 5.3, CW, 0.78, GRAY, GRAY);
   lines(s, L + 0.1, 5.3, CW - 0.2, 0.78, [{ t: "운영 노하우를 빼고 보면 김치요리와 등뼈요리가 77%로 같음 : 실적과 노하우가 있는 김치요리를 1호, 등뼈요리와 막국수·수육을 2호 후보로 둠", s: 10 }, { t: "김치요리의 약점은 수요 방향(검색 감소)이며, 저녁 구이 한 상과 조리 퍼포먼스로 보완 (5쪽)", s: 9.3, c: RED }], 10, { after: 2 });
-  note(s, "● 유리(만점) ◐ 보통(절반) ○ 불리(0점), 괄호는 배점(합계 100). 성공 가능성(%)은 6개 기준 평가를 배점으로 합산한 사업부 평가값임(노하우 제외는 75점을 100으로 환산). 화제성은 선행 매장에서 확인된 정도(김치요리의 솥·철판 조리는 설계안). 수요 방향은 네이버 데이터랩 상대 지수(찌개·막국수는 전년 동기 대비, 뼈구이·순대국·순두부는 2024년 대비 최근 12개월). 순대요리는 화제성이 낮아 독립 브랜드 대신 메뉴로 검토", 6.2);
+  note(s, "유리는 만점, 보통은 절반, 불리는 0점으로 계산, 괄호는 배점(합계 100). 성공 가능성(%)은 6개 기준 평가를 배점으로 합산한 사업부 평가값임(노하우 제외는 75점을 100으로 환산). 화제성은 선행 매장에서 확인된 정도(김치요리의 솥·철판 조리는 설계안). 수요 방향은 네이버 데이터랩 상대 지수(찌개·막국수는 전년 동기 대비, 뼈구이·순대국·순두부는 2024년 대비 최근 12개월). 순대요리는 화제성이 낮아 독립 브랜드 대신 메뉴로 검토", 6.2);
   banner(s, "성공 가능성 : 김치요리 83% > 등뼈요리 58% > 순대요리 48%");
 }
 
