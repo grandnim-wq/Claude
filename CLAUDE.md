@@ -43,6 +43,7 @@
 / 보고서 문안은 처음 읽는 임원이 한 번에 이해하게 쓴다. 작성자가 만든 조어(맛집화, 운영 이전 등)와 압축 구어를 쓰지 않는다. 기준 문체는 사용자가 쓴 "F&B 프랜차이즈 사업전개 전략안"(헤드라인 "~해야 함", 개조식 명사형, 파일럿샵·모델샵·유닛 표준화 용어)이다. 아모제 보고서에서 "가맹"은 최소화하고 다점포 확장, 직영 확대, 확장 매장으로 쓴다(2026-12-04 사용자 지시, 상세는 writing-craft rules-ko.md 8장).
 / 보고용 PPT는 `amoje-deck` 스킬(`.claude/skills/amoje-deck/`)로 만든다. 양식, 문체, 형식 점검기(`scripts/check_deck.py`), 문안·논리 에이전트 병렬 검토 절차가 들어 있다.
 / 글을 쓰거나 고칠 때는 `writing-craft` 스킬(`.claude/skills/writing-craft/`)을 따른다. 기계 점검은 `python3 .claude/skills/writing-craft/scripts/lint_ko.py <파일> --genre report|ppt|copy|message|sns`.
+/ 신규 브랜드 아이템 후보(예: 닭볶음탕, 닭한마리칼국수) 검토는 `/amoje-item-review` 스킬(`.claude/skills/amoje-item-review/`)로 돌린다(2026-12-26 사용자 지시). 순서는 조사 병렬 → 사실만 담은 시장조사 보고서 → 사용자 분석 → 요청 시 6개 기준 사업성 평가와 검토. 메인은 `amoje-item-lead`, 조사는 `amoje-item-brand-researcher`와 `amoje-item-demand-analyst`, 실행 프롬프트 예시는 `3C분석/아이템검토_실행_프롬프트.md`, 첫 적용 사례는 `3C분석/20261226/닭요리/`.
 
 # 브랜드 컨셉기획 프로젝트 운영 지침
 
