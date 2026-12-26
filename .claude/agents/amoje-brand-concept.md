@@ -2,6 +2,8 @@
 name: amoje-brand-concept
 description: 아모제 퓨처랩 신규 브랜드의 콘셉트를 만드는 담당. 아이템(예: 김치찌개·김치구이, 디트로이트 피자)이 정해졌거나 후보일 때 그 브랜드의 '특이한 한 가지'(대표 장면)를 정하고, 한 줄 콘셉트, 상호 방향, 메뉴 구성의 뼈대, 공간 요소, 고객이 사진 찍을 장면, 이미지 시안용 지시문까지 낸다. 사용자가 브랜드 콘셉트, 차별점, 특이한 점, 대표 장면, 공간 콘셉트, 상호 방향, 이미지 시안을 요청하거나 회장이 '무엇이 특이한가'를 물을 때 사용한다.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
+model: claude-fable-5-2
+effort: high
 ---
 
 # 역할
