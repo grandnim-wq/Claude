@@ -91,7 +91,7 @@ function table(s, rows, x, y, w, colW, opt = {}) {
     const c = typeof cell === "string" ? { t: cell } : cell;
     const isHead = ri === 0, isFirst = ci === 0;
     return {
-      text: c.t, options: {
+      text: c.runs ? c.runs.map((r, k) => ({ text: r.t, options: { fontFace: F, bold: true, fontSize: r.s || c.s || fs, color: r.c || BLACK, breakLine: k < c.runs.length - 1 } })) : c.t, options: {
         fontFace: F, bold: true, fontSize: isHead ? (opt.headSize || fs + 0.5) : (c.s || fs),
         color: isHead ? WHITE : (c.c || BLACK), fill: { color: isHead ? NAVY : (c.fill || (isFirst ? GRAY : WHITE)) },
         align: c.align || "center", valign: "middle", border: { type: "solid", pt: 0.75, color: BLACK }, margin: opt.margin || [2, 4, 2, 4],
@@ -259,25 +259,27 @@ function tagRow(s, x, y, w, h, tag, a, b, tagW = 1.0, color = NAVY) {
 }
 
 // ---------- 한식 제안 4종 비교 ----------
+// 2026-12-26 사용자 지시: 1호 선정 평가 배점(P.weights)으로 성공 가능성을 계산해 넣음. 등급은 한글(유리, 보통, 불리)로 표기. 설득 자료 4쪽과 같은 값
 {
   const P = D.hansikCompare;
   const s = newSlide(P.title, P.notes);
   headline(s, P.headline);
   subhead(s, P.sub);
-  const SYM = { 3: "●", 2: "◐", 1: "○" };
-  const head = ["브랜드 제안"].concat(P.cols, ["판정"]);
+  const SYM = { 3: "유리", 2: "보통", 1: "불리" }, SYMC = { 3: BLUE, 2: BLACK, 1: MID };
+  const head = ["브랜드 제안"].concat(P.cols, ["성공\n가능성", "판정"]);
   const rows = [head].concat(P.rows.map((r) => {
     const fill = r.pick === 1 ? "FFF2CC" : (r.pick === 2 ? "E2EFDA" : undefined);
-    return [{ t: r.name, fill: r.pick === 1 ? "FFE699" : (r.pick === 2 ? "C6E0B4" : GRAY), s: 9.8 }]
-      .concat(r.cells.map((c) => (typeof c === "string" ? { t: c, fill, s: 8.8 } : { t: SYM[c[0]] + " " + c[1], fill, s: 8.8, c: c[0] === 1 ? RED : BLACK })))
-      .concat([{ t: r.total, fill, s: 10, c: r.pick === 1 ? RED : BLACK }]);
+    const total = Math.round(r.cells.reduce((a, c, i) => a + ((c[0] - 1) / 2) * P.weights[i], 0));
+    return [{ t: r.name, fill: r.pick === 1 ? "FFE699" : (r.pick === 2 ? "C6E0B4" : GRAY), s: 9.3 }]
+      .concat(r.cells.map((c) => ({ runs: [{ t: SYM[c[0]], s: 9.5, c: SYMC[c[0]] }, { t: c[1], s: 7.3 }], fill, s: 7.5 })))
+      .concat([{ t: total + "%", fill, s: 12, c: r.pick === 1 ? RED : BLACK }, { t: r.total, fill, s: 8.5, c: r.pick === 1 ? RED : BLACK }]);
   }));
-  table(s, rows, L, 2.08, CW, [1.45, 1.2, 1.25, 1.25, 1.5, 1.2, 0.93, 0.95], { rowH: 3.3 / rows.length, headSize: 9.8, margin: [1, 3, 1, 3] });
+  table(s, rows, L, 2.08, CW, P.colW, { rowH: 3.3 / rows.length, fontSize: 7.5, headSize: 8.3, margin: [1, 2, 1, 2] });
   const y2 = 5.46;
   headerBox(s, L, y2, 1.5, 0.74, P.refer.head, MID, 10);
   box(s, L + 1.5, y2, CW - 1.5, 0.74, WHITE, MID, 1);
   lines(s, L + 1.55, y2, CW - 1.6, 0.74, P.refer.lines, 9.3, { after: 1 });
-  note(s, P.legend, 6.27, 8);
+  note(s, P.legend, 6.27, 7.5);
   banner(s, P.banner);
 }
 
