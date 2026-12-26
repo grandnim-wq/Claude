@@ -2,7 +2,7 @@
 name: amoje-company-analyst
 description: 아모제 3C 분석 중 자사(Company) 분석 담당. 아모제의 사업 구조, 브랜드 포트폴리오, 컨세션 역량, 브랜드 기획·운영 역량과 보완점을 정리할 때 사용한다. amoje-3c 스킬이 호출한다.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

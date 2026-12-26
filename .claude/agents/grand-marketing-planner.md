@@ -2,7 +2,7 @@
 name: grand-marketing-planner
 description: 그랜드컨설팅 프로젝트 팀의 마케팅기획 담당. 배분받은 브랜드나 아이템의 고객, 수요 지표(검색 추이, 리뷰, 대기, 방송), 상권, 가격 수용성, 런칭과 바이럴 계획을 조사해 팀 리더에게 낸다. 프로젝트 팀 세션이 4명을 병렬로 돌릴 때 사용한다
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

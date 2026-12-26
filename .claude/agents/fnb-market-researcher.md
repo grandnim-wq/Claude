@@ -2,7 +2,7 @@
 name: fnb-market-researcher
 description: 외식 브랜드와 카테고리 시장을 온라인으로 조사해 결론까지 내는 담당. 공정위 가맹사업 정보공개서(매장 수 추이, 평균 매출, 3.3㎡당 매출, 창업비), 카카오맵·네이버 메뉴와 가격, 리뷰 수, 보도, 해외 벤치마크(일본, 미국, 호주)를 근거 표기와 함께 정리하고 우리 브랜드에 주는 시사점을 낸다. 사용자가 타깃 브랜드, 유사 경쟁사, 카테고리 수요, 원재료 시세 조사를 요청하거나 덱에 근거가 빈 브랜드가 있을 때 사용한다.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

@@ -2,7 +2,7 @@
 name: amoje-item-lead
 description: 아모제 퓨처랩 아이템 후보 검토의 메인 에이전트. 조사 담당들의 결과를 모아 (1) 판정 없이 사실과 계산값만 담은 시장조사 보고서를 쓰거나 (2) 6개 기준으로 사업성을 평가해 기존 콘셉트와 나란히 놓고 결론을 낸다. amoje-item-review 스킬이 조사가 끝난 뒤 호출한다. 사용자가 아이템 시장조사 보고서, 아이템 사업성 검토, 후보 비교 평가를 요청할 때 사용한다.
 tools: Read, Grep, Glob, Bash, Write
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

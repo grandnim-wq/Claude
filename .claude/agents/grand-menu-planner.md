@@ -2,7 +2,7 @@
 name: grand-menu-planner
 description: 그랜드컨설팅 프로젝트 팀의 메뉴기획 담당. 배분받은 브랜드의 대표 메뉴, 메뉴 구성과 가격, 조리 공정과 설비, 원가, 1팩 제품화, 노동강도를 조사하고 설계해 팀 리더에게 낸다. 프로젝트 팀 세션이 4명을 병렬로 돌릴 때 사용한다
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

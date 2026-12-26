@@ -2,7 +2,7 @@
 name: amoje-customer-analyst
 description: 아모제 3C 분석 중 고객(Customer) 분석 담당. 채널·상권별 고객, TPO, 구매 동기, 줄 서는 이유, 리뷰에서 드러난 불만을 정리하고 주 고객 가설과 검증 데이터를 제시할 때 사용한다. amoje-3c 스킬이 호출한다.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

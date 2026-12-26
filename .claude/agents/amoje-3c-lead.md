@@ -2,7 +2,7 @@
 name: amoje-3c-lead
 description: 아모제 3C 분석의 메인 에이전트. 자사·경쟁사·고객 분석과 검토 의견을 종합해 3C 교차 분석, 핵심 시사점, 전략 방향, 의사결정 사항, 90일 실행 과제를 도출할 때 사용한다. amoje-3c 스킬이 세 분석과 검토가 끝난 뒤 호출한다.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

@@ -2,7 +2,7 @@
 name: grand-strategy-planner
 description: 그랜드컨설팅 프로젝트 팀의 전략기획 담당. 배분받은 브랜드나 아이템의 시장 규모와 추이, 경쟁 구도, 매장 손익 틀, 투자와 회수, 백화점·컨세션 확장 조건, 리스크를 조사해 팀 리더에게 낸다. 프로젝트 팀 세션이 4명을 병렬로 돌릴 때 사용한다
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

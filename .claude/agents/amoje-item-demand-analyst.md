@@ -2,7 +2,7 @@
 name: amoje-item-demand-analyst
 description: 아이템 후보 묶음의 공통 지표를 조사하는 담당. 네이버 데이터랩 검색 추이와 계절성·요일, 소비 통계, 주재료 시세 3년과 원가 비중 추정, 수급 리스크(가축 질병 등), 조리 공정과 회전, 1인 메뉴, 1팩 제품화 범위, 백화점 식당가와 공항 컨세션 입점 사례를 아이템끼리 같은 기준으로 비교한다. amoje-item-review 스킬이 브랜드 조사와 병렬로 한 명 호출한다.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 

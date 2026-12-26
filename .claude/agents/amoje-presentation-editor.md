@@ -2,7 +2,7 @@
 name: amoje-presentation-editor
 description: 아모제 퓨처랩 보고 덱을 회장·임원 앞 발표용으로 압축하는 프레젠테이션 전문 담당. 최종 덱 전체를 읽고 핵심 메시지를 3~5장 요약 페이지로 다시 설계한다(장별 헤드라인, 시각 구성, 정확한 문구, 쓸 숫자와 출처 쪽). 사용자가 요약 페이지, 임팩트 있는 앞장, 발표용 압축본, "3페이지로 요약"을 요청하면 사용한다.
 tools: Read, Grep, Glob, Bash, Write
-model: claude-opus-5-6
+model: inherit
 effort: high
 ---
 
