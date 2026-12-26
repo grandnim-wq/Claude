@@ -7,6 +7,7 @@ from mergelib import copy_slide, title_shape
 out = sys.argv[1]
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "20261224", "막국수", "02_막국수_수육_한식후보.pptx")
 TITLES = {"1. 한식 2호 후보: 막국수·수육": "2-6. 신규 한식 : 2호 후보 막국수·수육",
+          "1. 막국수·수육: 타깃 매장 2곳": "2-6. 신규 한식 : 막국수·수육 타깃 매장 2곳",
           "2. 막국수·수육: 김치요리와 비교": "2-7. 신규 한식 : 막국수·수육과 김치요리 비교"}
 BEFORE = "3. 신규 양식"
 prs = Presentation(out); src = Presentation(SRC)
